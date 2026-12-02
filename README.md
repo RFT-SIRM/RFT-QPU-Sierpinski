@@ -159,3 +159,11 @@ Historical local pre-release preparation recorded 75 passing tests on Python 3.1
 | [engineering/physical_prototype/results/RESULT_SUMMARY.md](engineering/physical_prototype/results/RESULT_SUMMARY.md) | Finite-level and two-cell result summary |
 
 **Status:** v0.4-rc1 public research baseline. Numerical-model checkpoint only; not a fabrication release, tape-out package or experimentally validated QPU.
+
+## Three-dimensional SG3-QPU research extension
+
+The engineering package now contains an additive research implementation for the three-dimensional Sierpiński tetrahedron (`SG3`). The extension records the 10-site/20-mode level-1 tile, four SU(2) links in the existing QPU's canonical index orientation, 54 effective exchange elements, level-1-to-5 ideal spectral calculations, projected logical controls, a static two-cell interaction projection and a first-order multi-tone collision screen.
+
+Engineering report: [SG3-QPU architecture](engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md) · [SG3 numerical results](engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md) · [SG3 topology](engineering/physical_prototype/design/sg3_level1_topology.svg).
+
+The SG3 work is an ideal numerical model and proposed circuit mapping. The full 20-transmon driven tile, simultaneous 54-channel Floquet solution, open-system validation and measured hardware remain separate engineering gates.

@@ -72,3 +72,11 @@ The A–coupler–B model is a three-mode gate subsystem. It is not the full 12-
 - [ ] Replace assumed parameters with layout extraction and independent EM/circuit-QED review.
 
 A passing software workflow is Gate 0 model integrity only. It is not physical feasibility, fabrication readiness, tape-out authorization or experimental gate qualification.
+
+## SG3 three-dimensional research extension
+
+An additive `SG3` research package is included alongside the existing SG2 and Stage 11B work. It provides the tetrahedral graph Hamiltonian, level 1–5 spectrum and projected controls, a level-1 20-mode/54-channel hardware export, an exploratory multi-tone screen, a static 40-mode two-cell projection, test coverage and SVG/PNG figures.
+
+See [SG3 architecture](docs/SG3_QPU_ARCHITECTURE.md), [SG3 numerical report](results/sg3/SG3_QPU_RESULTS.md), and [SG3 patent technical addendum](docs/SG3_QPU_PATENT_ADDENDUM.md). Reproduction scripts are `scripts/run_sg3_qpu.py`, `scripts/optimize_sg3_frame_screen.py` and `scripts/make_sg3_assets.py`.
+
+The SG3 implementation is an ideal graph-model extension. It does not replace or claim to be a full driven 20-transmon circuit simulation; the Stage 11B three-mode coupler result remains a link-level baseline.
