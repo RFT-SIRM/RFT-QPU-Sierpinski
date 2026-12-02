@@ -1,169 +1,118 @@
-# RFT-QPU-Sierpinski Architecture
+# RFT-QPU-Sierpinski — shared architecture and two geometry alternatives
 
 ## Status and scope
 
-This document connects the mathematical SU(2) graph model to the first proposed superconducting-transmon embodiment. The finite-level numerical prototype is implemented in `engineering/physical_prototype/`. The hardware mapping is a design study, not a fabricated or measured device.
+The repository studies two peer embodiments of the same SU(2) spinor-network concept:
 
-The first build target is **one SG level-1 cell**, not a large refinement:
+- **SG2 (2D):** the Sierpiński triangle, the established QPU baseline.
+- **SG3 (3D):** the Sierpiński tetrahedron, a parallel alternative with its own graph, spectrum, controls, hardware export, figures and engineering report.
 
-- 6 graph sites;
-- 9 graph edges;
-- 3 selected non-commuting SU(2) face links;
-- 2 transmons per graph site (12 data transmons);
-- a 12-dimensional single-excitation model;
-- 22 nonzero effective exchange channels.
+The geometry determines connectivity, selected links, resource counts, spectral gaps, local-control scales and circuit constraints. Both models use the same single-excitation Hamiltonian and link-orientation convention.
 
-## 1. Mathematical substrate
+## 1. Shared mathematical substrate
 
-For a finite graph \(G=(V,E)\), each site carries a two-component internal degree of freedom. The Hilbert space used by the graph model is
-
+For a finite graph \(G=(V,E)\), each site carries a two-component internal degree of freedom:
 \[
-\mathcal H = \mathbb C^{|V|}\otimes\mathbb C^2.
+H=D\otimes I_2-\sum_{(a,b)\in E}
+\left(|a\rangle\langle b|\otimes U_{ab}
++|b\rangle\langle a|\otimes U_{ab}^{\dagger}\right),
+\]
+where
+\[
+U_{ab}=\exp\!\left(-i\frac{\theta}{2}
+\boldsymbol n_{ab}\cdot\boldsymbol\sigma\right),\quad
+\theta=\pi/2,\quad
+\boldsymbol n_{ab}\in\{\hat x,\hat y,\hat z\}.
+\]
+The candidate logical degree of freedom is the lowest two-dimensional Kramers subspace of the ideal SU(2)-invariant Hamiltonian. Projected-control coefficients are ideal model outputs, not measured Rabi rates.
+
+**Orientation convention:** the QPU source stores each transport matrix in the canonical sorted-vertex-index direction, (min(a,b), max(a,b)); the reverse Hamiltonian block uses the adjoint. SG3 follows the same convention. It is distinct from cell-oriented conventions in some theorem-level graph calculations.
+
+## 2. Geometry A — 2D Sierpiński gasket (SG2)
+
+The level-1 triangular gasket has three elementary triangular cells, six sites and nine edges. One selected edge per face carries X, Y or Z transport. Every site maps to two data modes.
+
+![SG2 level-1 transmon topology](assets/level1-transmon-topology.svg)
+
+| Level-1 quantity | SG2 |
+|---|---:|
+| Cells | 3 triangles |
+| Sites / edges | 6 / 9 |
+| Selected links | X, Y, Z |
+| Dual-rail modes | 12 |
+| Effective exchange elements | 22 |
+| Ideal gap / J | 1.3937126931 |
+| Best local g_eff | 0.1770433085 at vertex 5 |
+
+The established SG2 frequency screen has 73 primary and 653 total conditional warnings; simultaneous operation is not cleared. The resonant complex Z channel remains an engineering blocker. Detailed mapping and results: [SG2 physical realization](../engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md) and [SG2 result summary](../engineering/physical_prototype/results/RESULT_SUMMARY.md).
+
+## 3. Geometry B — 3D Sierpiński tetrahedron (SG3)
+
+At each refinement, a tetrahedral cell is replaced by four half-scale tetrahedral copies. At level m,
+\[
+N_{\rm cell}=4^m,\qquad
+N_{\rm edge}=6\,4^m,\qquad
+N_{\rm vertex}=\frac{4^{m+1}+4}{2}.
 \]
 
-The effective magnetic graph operator is
+![SG3 level-1 tetrahedral topology](../engineering/physical_prototype/design/sg3_level1_topology.svg)
 
-\[
-H = D\otimes I_2 -
-\sum_{(a,b)\in E}
-\left(
-|a\rangle\langle b|\otimes U_{ab}
-+
-|b\rangle\langle a|\otimes U_{ab}^{\dagger}
-\right),
-\]
+| Level-1 quantity | SG3 |
+|---|---:|
+| Cells | 4 tetrahedra |
+| Sites / edges | 10 / 24 |
+| Selected links | X, Y, Z, X |
+| Dual-rail modes | 20 |
+| Effective exchange elements | 54 |
+| Ideal gap / J | 2.0825500821 |
+| Best local g_eff | 0.1087212918 at vertex 9 |
 
-where \(D\) is the graph-degree operator and the selected edge transports are
+The 54 elements are non-zero effective Hamiltonian matrix elements, not a physical packaged-coupler count. The degree-only level-1 plan leaves the selected Z link and second X link resonant; both require complex amplitudes. See [SG3 architecture](../engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md) and [SG3 numerical report](../engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md).
 
-\[
-U_{ab}=\exp(-i\theta\sigma_\alpha/2),
-\qquad
-\alpha\in\{x,y,z\},
-\qquad
-\theta=\pi/2.
-\]
+## 4. Matched-level comparison
 
-The recursive graph, edge orientation, face ordering and axis assignment follow the companion reference implementation. They are not interchangeable with an arbitrary triangular graph carrying hand-assigned colours.
+| Level | SG2 sites | SG3 sites | SG2 modes | SG3 modes | SG2 gap/J | SG3 gap/J | SG2 g_eff | SG3 g_eff |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 10 | 12 | 20 | 1.3937126931 | 2.0825500821 | 0.1770433085 | 0.1087212918 |
+| 2 | 15 | 34 | 30 | 68 | 0.3973349701 | 0.5210315908 | 0.0797085507 | 0.0365360342 |
+| 3 | 42 | 130 | 84 | 260 | 0.0886078756 | 0.1004733900 | 0.0347493573 | 0.0116657024 |
+| 4 | 123 | 514 | 246 | 1,028 | 0.0158635913 | 0.0167850723 | 0.0179900178 | 0.0042229050 |
+| 5 | 366 | 2,050 | 732 | 4,100 | 0.0029855110 | 0.0030276185 | 0.0150851774 | 0.0019091901 |
 
-## 2. Level-1 graph to transmon modes
+![SG2/SG3 spectral gap comparison](../engineering/physical_prototype/design/sg2_sg3_gap_comparison.svg)
 
-Each graph site \(v\) is mapped to a pair of weakly anharmonic modes:
+![SG2/SG3 local-control comparison](../engineering/physical_prototype/design/sg2_sg3_local_control_comparison.svg)
 
-- \(q_{v,\uparrow}\) represents \(|v,\uparrow\rangle\);
-- \(q_{v,\downarrow}\) represents \(|v,\downarrow\rangle\).
+SG3 has a larger ideal gap at each matched level, but its best local-control scale is smaller. The gap advantage narrows toward level 5 while the local-control difference grows. These are model comparisons, not device-performance predictions.
 
-The numerical graph model is restricted to the single-excitation sector
+## 5. Two-cell alternatives
 
-\[
-\sum_v (n_{v,\uparrow}+n_{v,\downarrow})=1.
-\]
+| Quantity | SG2 pair | SG3 pair |
+|---|---:|---:|
+| Data modes | 24 | 40 |
+| Projected coefficient / χ | 0.007836083272 | 0.002955079823 |
+| Canonical ideal ZZ π/4 time at χ/(2π)=10 MHz | 1.59518468 μs | 4.23000418 μs |
+| Historical helper expression, legacy only | 6.38073873 μs | 16.92001672 μs |
 
-The two transmons at one site form a **synthetic SU(2) degree of freedom**. They are not being described as two independent logical qubits. In the first tile, six sites therefore require twelve data transmons.
+The legacy helper expression is four times the canonical π/4 controlled-phase time. Both results are static ideal projections, not pulsed or measured gates. Full data are stored in the SG2/SG3 two-cell comparison JSON.
 
-![Level-1 transmon topology](assets/level1-transmon-topology.svg)
+## 6. Circuit model and evidence boundary
 
-The nine graph edges are six identity links plus one selected face link of each non-commuting axis:
+Stage 11B is an A–coupler–B three-mode link-level circuit model. It is not a complete SG2 12-mode or SG3 20-mode tile simulation.
 
-| Link class | Graph edges | Channels per edge | Total channels | Effective term |
-|---|---:|---:|---:|---|
-| Identity | 6 | 2 | 12 | Spin-preserving exchange |
-| X | 1 | 4 | 4 | Complex spin-mixing exchange |
-| Y | 1 | 4 | 4 | Complex spin-mixing exchange |
-| Z | 1 | 2 | 2 | Spin-preserving exchange with opposite complex phases |
-| **Total** | **9** | — | **22** | — |
+| First-order screen | SG2 | SG3 |
+|---|---:|---:|
+| Primary warnings | 73 | 2,156 |
+| Total warnings including conditional terms | 653 | 16,580 |
+| Exploratory frame search | Not cleared | 135 primary / 3,452 total, zero minimum primary margin |
 
-The channel counts are the nonzero entries of the coefficient-to-channel map. They are not a count of physical coupler packages or control electronics.
+The warning counts come from different channel networks; they are not normalized hardware-quality metrics. Neither geometry has a cleared simultaneous schedule.
 
-## 3. Hamiltonian-to-circuit mapping
+The current evidence covers ideal graph construction, SU(2) Hamiltonians, finite-graph spectra, projected controls, static two-cell projections and first-order collision screens. It does not establish full driven tile dynamics, simultaneous multitone Floquet propagation, open-system performance, measured coherence or gate fidelity, fabrication readiness or fault tolerance.
 
-For \(\theta=\pi/2\), the X and Y links require off-diagonal spin-mixing channels with controlled complex phases. The Z link has diagonal amplitudes with opposite phases. The proposed circuit primitive is a tunable-coupler transmon array using phase-coherent parametric exchange, where the pump phase sets the phase of the effective hopping.
+- **SG2:** resolve complex Z, clear its nine-tone allocation, use layout-extracted parameters and validate the complete 12-mode tile.
+- **SG3:** resolve resonant complex Z and X, redesign the 54-element allocation, run full Floquet and leakage studies, then validate the complete 20-mode tile.
+- **Both:** validate T1/T2, thermal population, flux-line transfer, phase noise, crosstalk, readout and calibration tolerances.
+- **Two-cell:** validate the 24-mode SG2 pair and 40-mode SG3 pair independently.
 
-The coefficient export in `hardware/level1/couplers.csv` records the intended complex channel amplitudes and the degree-based endpoint-frequency plan.
-
-### Complex-Z link: isolated reduced-model candidate; full schedule not cleared
-
-The active Z edge connects equal-degree sites, so its target onsite detuning is zero. Its diagonal hopping coefficients have phases +135° and −135°. The isolated-link candidate uses a signed rotating-frame difference of −245 MHz, a 245 MHz parametric reference and phase-conjugate drives.
-
-A two-Duffing-qutrit model and a four-qutrit block propagate both channels concurrently. The reduced block reports one-excitation process overlap 0.999609 and N=2 population outside the computational qutrit subspace 1.17×10⁻⁵. These are effective-Hamiltonian simulation outputs, not physical gate fidelities.
-
-**The full nine-tone schedule currently fails the first-order collision screen.** It finds a zero primary resonance margin and 73 pump/sideband transition warnings within 10 MHz across the 22 channel rows. Conditional harmonics/intermodulation products raise the warning count to 653. These are possible resonances if cross-coupling exists; their amplitudes are not measured. The isolated 245 MHz Z result does not authorize simultaneous activation of all nine graph-edge pumps.
-
-Before tape-out:
-1. redesign the six local rotating-frame offsets with a declared collision guard band;
-2. measure/extract the complex 22×22 pump-channel transfer matrix;
-3. build an explicit data–coupler–data circuit model;
-4. run full multitone Floquet, residual-ZZ, spectator, leakage, EM and open-system validation.
-
-The current CSV is a coefficient map, **not a foundry-ready netlist**. See [the collision audit](../engineering/physical_prototype/docs/FLOQUET_COLLISION_AUDIT.md).
-
-## 4. Candidate logical subspace and controls
-
-Diagonalization of the level-1, 12-mode single-excitation Hamiltonian gives a candidate lowest two-dimensional subspace. The current numerical report gives:
-
-| Quantity | Level-1 result | Interpretation |
-|---|---:|---|
-| Mode count | 12 | Six dual-rail sites |
-| Lowest-doublet splitting / \(J\) | \(1.61\times10^{-15}\) | Floating-point roundoff scale; not a proof of exact degeneracy |
-| Gap to next eigenvalue / \(J\) | 1.3937126931 | Finite-model leakage separation |
-| Best local projected-control coefficient | 0.1770433 | Vertex 5, local-control convention |
-
-The logical operators are obtained by projection into the candidate subspace:
-
-\[
-X_L=P S_x P,\qquad Y_L=P S_y P,\qquad Z_L=P S_z P.
-\]
-
-At level 1, vertex 5 is the best local control site in the current search. The reported \(g_{\mathrm{eff}}=0.1770433\) belongs to this finite graph and this operator convention. The level-5 reference value \(g_{\mathrm{eff}}\approx0.015085\) is a different refinement, not the same device parameter.
-
-The near-zero computed splitting is consistent with the model's effective antiunitary symmetry, but this floating-point calculation alone is not a formal proof of exact degeneracy. Nor does gauge covariance imply immunity to non-gauge laboratory noise.
-
-## 5. From one tile to a two-cell entangler
-
-A second demonstrator contains two independently calibrated level-1 cells: 24 modeled modes in the product of their one-excitation manifolds. The proposed inter-cell interaction couples the two modes at one selected anchor site in cell A to the two modes at the anchor site in cell B.
-
-The differential-density interaction requires four pairwise cross-Kerr coefficients with sign pattern
-
-\[
-\begin{pmatrix}
-+ & -\\
-- & +
-\end{pmatrix}.
-\]
-
-![Two-cell differential-density coupling concept](assets/two-cell-entangler.svg)
-
-The current tensor-product projection gives:
-
-- projected interaction coefficient: \(0.00783608327\,\chi\);
-- illustrative ideal projected entangling time: \(6.38074\,\mu\mathrm{s}\) when \(\chi/(2\pi)=10\,\mathrm{MHz}\).
-
-This is a static projected-Hamiltonian estimate. It omits gate envelopes, switching transients, decoherence, residual couplings, crosstalk, calibration error and leakage during the pulse. No physical entangling gate has been demonstrated.
-
-## 6. Why level 1 is the first hardware target
-
-Increasing refinement rapidly reduces the computed leakage gap and the local-control scale while increasing transmon count:
-
-| SG level | Graph sites | Data transmons | Gap / \(J\) | Best local \(g_{\mathrm{eff}}\) |
-|---:|---:|---:|---:|---:|
-| 1 | 6 | 12 | 1.393713 | 0.177043 |
-| 2 | 15 | 30 | 0.397335 | 0.079709 |
-| 3 | 42 | 84 | 0.088608 | 0.034749 |
-| 4 | 123 | 246 | 0.015864 | 0.017990 |
-| 5 | 366 | 732 | 0.002986 | 0.015085 |
-
-Level 1 is the smallest non-Abelian construction tested and has the largest leakage gap and local-control factor. Level 5 remains a larger research reference; it is not the first chip proposal.
-
-## 7. Evidence boundary
-
-| Layer | Current status |
-|---|---|
-| Mathematical fourth-moment identity | Documented in the companion theorem project |
-| Finite-level graph and SU(2) model | Numerically implemented and regression-tested |
-| Level-1 subspace, gap and projected controls | Numerically computed |
-| Transmon frequency and complex channel map | Proposed/exported design data |
-| Complex-Z coupler realization | Open engineering blocker |
-| Fabrication, cryogenic operation and calibration | Not demonstrated |
-| Physical single-qubit and two-qubit gates | Not demonstrated |
-| Noise protection or fault tolerance | Not claimed |
-
-The \(-8/9\) invariant is a normalized fourth spectral-moment quantity. It is not an energy gap, a gate fidelity, or a protection factor.
+A software regression pass is model-integrity evidence only, not hardware qualification.
