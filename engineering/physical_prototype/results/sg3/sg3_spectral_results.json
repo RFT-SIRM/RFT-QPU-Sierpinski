@@ -1,0 +1,544 @@
+{
+  "model": "RFT-QPU SG3 ideal SU(2) spinor graph",
+  "theta_rad": 1.5707963267948966,
+  "J_over_2pi_MHz_assumption": 10.0,
+  "spectral_solver": "dense Hermitian eigensolver for SG3 levels 1-4; sparse complex-Hermitian eigsh for level 5; the four lowest Kramers pairs are reconstructed into orthonormal time-reversal bases and checked by Rayleigh quotients",
+  "levels": [
+    {
+      "dimension": 3,
+      "level": 1,
+      "theta_rad": 1.5707963267948966,
+      "graph_sites": 10,
+      "graph_edges": 24,
+      "elementary_cells": 4,
+      "hilbert_dimension": 20,
+      "transmon_modes": 20,
+      "degree_min": 3,
+      "degree_max": 6,
+      "degree_histogram": {
+        "3": 4,
+        "6": 6
+      },
+      "lowest_eigenvalues_over_J": [
+        0.14047601555777517,
+        0.14047601555777744,
+        2.2230260977022662,
+        2.223026097702269,
+        2.4665598788077903,
+        2.4665598788077925,
+        2.615272446554033,
+        2.615272446554035
+      ],
+      "kramers_doublet_splitting_over_J": 2.275957200481571e-15,
+      "leakage_gap_over_J": 2.082550082144489,
+      "time_reversal_error_fro": 0.0,
+      "max_low_eigenpair_residual": 4.975505998662251e-15,
+      "low_eigenvector_orthogonality_error_fro": 1.7430546460229857e-15,
+      "hermiticity_error_fro": 0.0,
+      "active_link_unitarity_error_max": 0.0,
+      "active_link_determinant_error_max": 0.0,
+      "axis_commutator_frobenius_norms": {
+        "X_Y": 1.4142135623730947,
+        "Y_Z": 1.4142135623730947,
+        "Z_X": 1.4142135623730947
+      },
+      "global_control": {
+        "coefficient_matrix": [
+          [
+            -0.8126772568136111,
+            -0.49321145456187865,
+            0.22929886579013398
+          ],
+          [
+            -0.5445091074927569,
+            0.6858264349681042,
+            -0.4004144962292307
+          ],
+          [
+            0.017748577427499523,
+            -0.46030262981104697,
+            -0.8409892246502855
+          ]
+        ],
+        "singular_values": [
+          0.985283119116109,
+          0.9609539178534339,
+          0.9532579977510971
+        ],
+        "rank": 3,
+        "condition_number": 1.033595439472383,
+        "g_eff": 0.9532579977510971
+      },
+      "best_local_control": {
+        "vertex": 9,
+        "singular_values": [
+          0.10872129179921448,
+          0.10872129179921448,
+          0.10872129179921447
+        ],
+        "rank": 3,
+        "g_eff": 0.10872129179921447,
+        "coefficient_matrix": [
+          [
+            -0.09012903304391617,
+            -0.05572865716158769,
+            0.02431858268947501
+          ],
+          [
+            -0.06044360156934965,
+            0.07739268468373145,
+            -0.0466611474061684
+          ],
+          [
+            0.006606642292747903,
+            -0.05220161318293415,
+            -0.09514022886878576
+          ]
+        ]
+      },
+      "best_local_control_coordinate": [
+        0.5,
+        0.28867513459481287,
+        0.816496580927726
+      ],
+      "effective_exchange_channels": 54,
+      "coupler_edge_count": 24,
+      "x_transport_cells": 2,
+      "y_transport_cells": 1,
+      "z_transport_cells": 1,
+      "gauge_covariance_error_fro": 2.334955922330612e-15,
+      "time_reversal_invariant_expected": true,
+      "interpretation": "Ideal finite-graph model; no circuit disorder, dissipation or calibrated hardware parameters are included.",
+      "illustrative_gap_MHz": 20.82550082144489
+    },
+    {
+      "dimension": 3,
+      "level": 2,
+      "theta_rad": 1.5707963267948966,
+      "graph_sites": 34,
+      "graph_edges": 96,
+      "elementary_cells": 16,
+      "hilbert_dimension": 68,
+      "transmon_modes": 68,
+      "degree_min": 3,
+      "degree_max": 6,
+      "degree_histogram": {
+        "3": 4,
+        "6": 30
+      },
+      "lowest_eigenvalues_over_J": [
+        0.18142583065402915,
+        0.18142583065403017,
+        0.7024574214147848,
+        0.7024574214147867,
+        0.8122577926181754,
+        0.8122577926181788,
+        0.9263666164823781,
+        0.9263666164823795
+      ],
+      "kramers_doublet_splitting_over_J": 1.0269562977782698e-15,
+      "leakage_gap_over_J": 0.5210315907607547,
+      "time_reversal_error_fro": 0.0,
+      "max_low_eigenpair_residual": 8.317684998936716e-15,
+      "low_eigenvector_orthogonality_error_fro": 2.7781790255960545e-15,
+      "hermiticity_error_fro": 0.0,
+      "active_link_unitarity_error_max": 0.0,
+      "active_link_determinant_error_max": 0.0,
+      "axis_commutator_frobenius_norms": {
+        "X_Y": 1.4142135623730947,
+        "Y_Z": 1.4142135623730947,
+        "Z_X": 1.4142135623730947
+      },
+      "global_control": {
+        "coefficient_matrix": [
+          [
+            -0.9461450792659567,
+            0.1541942338583544,
+            -0.039577251746191644
+          ],
+          [
+            -0.15266020088601207,
+            -0.6458192466498166,
+            0.6850062325992647
+          ],
+          [
+            0.052294995568491855,
+            0.6740742242015731,
+            0.6805785217311177
+          ]
+        ],
+        "singular_values": [
+          0.9815047665892412,
+          0.9470391093530456,
+          0.9435132090556153
+        ],
+        "rank": 3,
+        "condition_number": 1.0402660579300766,
+        "g_eff": 0.9435132090556153
+      },
+      "best_local_control": {
+        "vertex": 24,
+        "singular_values": [
+          0.03653603419957941,
+          0.03653603419957941,
+          0.03653603419957941
+        ],
+        "rank": 3,
+        "g_eff": 0.03653603419957941,
+        "coefficient_matrix": [
+          [
+            -0.036383387989510414,
+            0.003298558241158369,
+            -0.0005003868176438218
+          ],
+          [
+            -0.002480523254089736,
+            -0.023080377377858965,
+            0.028213914643565013
+          ],
+          [
+            0.002231115824762481,
+            0.028130010463171505,
+            0.02320789582343027
+          ]
+        ]
+      },
+      "best_local_control_coordinate": [
+        0.5,
+        0.8660254037844386,
+        0.0
+      ],
+      "effective_exchange_channels": 214,
+      "coupler_edge_count": 96,
+      "x_transport_cells": 6,
+      "y_transport_cells": 5,
+      "z_transport_cells": 5,
+      "gauge_covariance_error_fro": 6.36233386767673e-15,
+      "time_reversal_invariant_expected": true,
+      "interpretation": "Ideal finite-graph model; no circuit disorder, dissipation or calibrated hardware parameters are included.",
+      "illustrative_gap_MHz": 5.210315907607547
+    },
+    {
+      "dimension": 3,
+      "level": 3,
+      "theta_rad": 1.5707963267948966,
+      "graph_sites": 130,
+      "graph_edges": 384,
+      "elementary_cells": 64,
+      "hilbert_dimension": 260,
+      "transmon_modes": 260,
+      "degree_min": 3,
+      "degree_max": 6,
+      "degree_histogram": {
+        "3": 4,
+        "6": 126
+      },
+      "lowest_eigenvalues_over_J": [
+        0.19185790602409059,
+        0.19185790602409186,
+        0.2923312959995071,
+        0.2923312959995086,
+        0.3130712311535588,
+        0.3130712311535624,
+        0.3253318017939633,
+        0.3253318017939664
+      ],
+      "kramers_doublet_splitting_over_J": 1.27675647831893e-15,
+      "leakage_gap_over_J": 0.10047338997541522,
+      "time_reversal_error_fro": 0.0,
+      "max_low_eigenpair_residual": 1.1858515958645437e-14,
+      "low_eigenvector_orthogonality_error_fro": 3.5456256509184577e-15,
+      "hermiticity_error_fro": 0.0,
+      "active_link_unitarity_error_max": 0.0,
+      "active_link_determinant_error_max": 0.0,
+      "axis_commutator_frobenius_norms": {
+        "X_Y": 1.4142135623730947,
+        "Y_Z": 1.4142135623730947,
+        "Z_X": 1.4142135623730947
+      },
+      "global_control": {
+        "coefficient_matrix": [
+          [
+            -0.4774133783029573,
+            0.7208979906609256,
+            -0.2125480159631054
+          ],
+          [
+            0.2742837548514391,
+            0.01825681853475767,
+            -0.8469436217521191
+          ],
+          [
+            -0.7049994334311258,
+            -0.4590654286033064,
+            -0.32297555754119345
+          ]
+        ],
+        "singular_values": [
+          0.9690625378027141,
+          0.8551125456413464,
+          0.8529075598191146
+        ],
+        "rank": 3,
+        "condition_number": 1.1361870658154722,
+        "g_eff": 0.8529075598191146
+      },
+      "best_local_control": {
+        "vertex": 89,
+        "singular_values": [
+          0.011665702433385803,
+          0.011665702433385803,
+          0.011665702433385801
+        ],
+        "rank": 3,
+        "g_eff": 0.011665702433385801,
+        "coefficient_matrix": [
+          [
+            -0.001968195725853995,
+            0.010836191898711503,
+            -0.0038460062380777198
+          ],
+          [
+            0.004974331366005024,
+            -0.002715505024921564,
+            -0.010196601060407717
+          ],
+          [
+            -0.01036681466556686,
+            -0.003360296245605201,
+            -0.0041624723537656005
+          ]
+        ]
+      },
+      "best_local_control_coordinate": [
+        0.5,
+        0.8660254037844386,
+        0.0
+      ],
+      "effective_exchange_channels": 854,
+      "coupler_edge_count": 384,
+      "x_transport_cells": 22,
+      "y_transport_cells": 21,
+      "z_transport_cells": 21,
+      "gauge_covariance_error_fro": null,
+      "time_reversal_invariant_expected": true,
+      "interpretation": "Ideal finite-graph model; no circuit disorder, dissipation or calibrated hardware parameters are included.",
+      "illustrative_gap_MHz": 1.0047338997541522
+    },
+    {
+      "dimension": 3,
+      "level": 4,
+      "theta_rad": 1.5707963267948966,
+      "graph_sites": 514,
+      "graph_edges": 1536,
+      "elementary_cells": 256,
+      "hilbert_dimension": 1028,
+      "transmon_modes": 1028,
+      "degree_min": 3,
+      "degree_max": 6,
+      "degree_histogram": {
+        "3": 4,
+        "6": 510
+      },
+      "lowest_eigenvalues_over_J": [
+        0.1946351105101682,
+        0.19463511051017346,
+        0.21142018284467645,
+        0.2114201828446765,
+        0.21447573983898133,
+        0.21447573983898188,
+        0.21880966924589942,
+        0.21880966924590303
+      ],
+      "kramers_doublet_splitting_over_J": 5.245803791353865e-15,
+      "leakage_gap_over_J": 0.016785072334502993,
+      "time_reversal_error_fro": 0.0,
+      "max_low_eigenpair_residual": 1.9905664671845587e-14,
+      "low_eigenvector_orthogonality_error_fro": 4.17682218408141e-15,
+      "hermiticity_error_fro": 0.0,
+      "active_link_unitarity_error_max": 0.0,
+      "active_link_determinant_error_max": 0.0,
+      "axis_commutator_frobenius_norms": {
+        "X_Y": 1.4142135623730947,
+        "Y_Z": 1.4142135623730947,
+        "Z_X": 1.4142135623730947
+      },
+      "global_control": {
+        "coefficient_matrix": [
+          [
+            0.12221127831610042,
+            -0.005084226585758722,
+            0.7408428721896563
+          ],
+          [
+            -0.6281872046552025,
+            0.24857125880436504,
+            0.327668809287334
+          ],
+          [
+            -0.37496761253604904,
+            -0.6087996273725537,
+            0.3074560784560683
+          ]
+        ],
+        "singular_values": [
+          0.9674063751737858,
+          0.6317259596359293,
+          0.6311873293028328
+        ],
+        "rank": 3,
+        "condition_number": 1.5326771154330965,
+        "g_eff": 0.6311873293028328
+      },
+      "best_local_control": {
+        "vertex": 346,
+        "singular_values": [
+          0.004222905047914734,
+          0.004222905047914734,
+          0.004222905047914734
+        ],
+        "rank": 3,
+        "g_eff": 0.004222905047914734,
+        "coefficient_matrix": [
+          [
+            0.0011553340522259118,
+            0.0020588805346040302,
+            0.003501305644427465
+          ],
+          [
+            -0.0040513435663781915,
+            0.0003232267046983635,
+            0.0011467636409651376
+          ],
+          [
+            0.0002911109387107203,
+            -0.0036728003601206273,
+            0.0020636663925558568
+          ]
+        ]
+      },
+      "best_local_control_coordinate": [
+        0.5,
+        0.8660254037844386,
+        0.0
+      ],
+      "effective_exchange_channels": 3414,
+      "coupler_edge_count": 1536,
+      "x_transport_cells": 86,
+      "y_transport_cells": 85,
+      "z_transport_cells": 85,
+      "gauge_covariance_error_fro": null,
+      "time_reversal_invariant_expected": true,
+      "interpretation": "Ideal finite-graph model; no circuit disorder, dissipation or calibrated hardware parameters are included.",
+      "illustrative_gap_MHz": 0.16785072334502993
+    },
+    {
+      "dimension": 3,
+      "level": 5,
+      "theta_rad": 1.5707963267948966,
+      "graph_sites": 2050,
+      "graph_edges": 6144,
+      "elementary_cells": 1024,
+      "hilbert_dimension": 4100,
+      "transmon_modes": 4100,
+      "degree_min": 3,
+      "degree_max": 6,
+      "degree_histogram": {
+        "3": 4,
+        "6": 2046
+      },
+      "lowest_eigenvalues_over_J": [
+        0.19529463090197802,
+        0.1952946309019779,
+        0.19832224940227028,
+        0.19832224940227,
+        0.19903074893598416,
+        0.1990307489359845,
+        0.1997243415407199,
+        0.19972434154071977
+      ],
+      "kramers_doublet_splitting_over_J": 1.1102230246251565e-16,
+      "leakage_gap_over_J": 0.0030276185002923728,
+      "time_reversal_error_fro": 0.0,
+      "max_low_eigenpair_residual": 8.392511869350089e-15,
+      "low_eigenvector_orthogonality_error_fro": 5.109630637585791e-15,
+      "hermiticity_error_fro": 0.0,
+      "active_link_unitarity_error_max": 0.0,
+      "active_link_determinant_error_max": 0.0,
+      "axis_commutator_frobenius_norms": {
+        "X_Y": 1.4142135623730947,
+        "Y_Z": 1.4142135623730947,
+        "Z_X": 1.4142135623730947
+      },
+      "global_control": {
+        "coefficient_matrix": [
+          [
+            0.1409592349384007,
+            -0.6248598342174168,
+            -0.2769330385356699
+          ],
+          [
+            0.024961291530959315,
+            -0.519691060084095,
+            0.47423538934373743
+          ],
+          [
+            -0.5654470122382026,
+            -0.4474426332031101,
+            -0.013292216045359817
+          ]
+        ],
+        "singular_values": [
+          0.9539200270077037,
+          0.5472066822399745,
+          0.5415954581855784
+        ],
+        "rank": 3,
+        "condition_number": 1.76131467240045,
+        "g_eff": 0.5415954581855784
+      },
+      "best_local_control": {
+        "vertex": 1371,
+        "singular_values": [
+          0.0019091901239139508,
+          0.0019091901239139508,
+          0.0019091901239139508
+        ],
+        "rank": 3,
+        "g_eff": 0.0019091901239139508,
+        "coefficient_matrix": [
+          [
+            0.00081953517422895,
+            -0.001592969855410225,
+            -0.0006601636669844972
+          ],
+          [
+            -0.0007200040364701479,
+            -0.0009802894659164058,
+            0.0014716092143400668
+          ],
+          [
+            -0.0015668322229641517,
+            -0.0003827355902163028,
+            -0.0010215464660570071
+          ]
+        ]
+      },
+      "best_local_control_coordinate": [
+        0.5,
+        0.8660254037844386,
+        0.0
+      ],
+      "effective_exchange_channels": 13654,
+      "coupler_edge_count": 6144,
+      "x_transport_cells": 342,
+      "y_transport_cells": 341,
+      "z_transport_cells": 341,
+      "gauge_covariance_error_fro": null,
+      "time_reversal_invariant_expected": true,
+      "interpretation": "Ideal finite-graph model; no circuit disorder, dissipation or calibrated hardware parameters are included.",
+      "illustrative_gap_MHz": 0.030276185002923728
+    }
+  ],
+  "evidence_boundary": "ideal finite graph, single-excitation spinor sector; not a multi-excitation circuit simulation"
+}

@@ -1,0 +1,7 @@
+dimension,level,graph_sites,graph_edges,cells,transmon_modes,effective_exchange_channels
+3,0,4,6,1,8,14
+3,1,10,24,4,20,54
+3,2,34,96,16,68,214
+3,3,130,384,64,260,854
+3,4,514,1536,256,1028,3414
+3,5,2050,6144,1024,4100,13654

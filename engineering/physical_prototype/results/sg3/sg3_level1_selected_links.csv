@@ -1,0 +1,5 @@
+cell_index,selected_edge_a,selected_edge_b,axis,degree_a,degree_b,onsite_detuning_MHz_at_J10,frame_detuning_MHz_degree_plan,effective_channels
+0,0,1,X,3,6,-30.0,-30.0,4
+1,1,4,Y,6,3,30.0,30.0,4
+2,2,5,Z,6,6,0.0,0.0,2
+3,3,6,X,6,6,0.0,0.0,4

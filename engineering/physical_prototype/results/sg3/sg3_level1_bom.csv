@@ -1,0 +1,13 @@
+item,quantity,meaning
+Graph sites,10,10 vertices of SG3(1)
+Graph edges,24,24 undirected graph edges
+Elementary tetrahedral cells,4,4 tetrahedral cells
+Data transmon modes,20,two synthetic spinor components per graph site
+Effective exchange channels,54,nonzero matrix elements; not a physical coupler-package count
+Identity-edge channels,40,"20 non-selected edges, two diagonal channels each"
+X-link channels,8,"two X links, four nonzero matrix elements each"
+Y-link channels,4,"one Y link, four nonzero matrix elements"
+Z-link channels,2,"one Z link, two nonzero diagonal matrix elements"
+Intra-site logical control pairs,10,one synthetic X/Y/Z control family per site
+Readout resonator targets,20,"one target per data transmon, multiplexing not designed"
+Two-cell data transmon modes,40,two independently calibrated SG3(1) cells

@@ -1,0 +1,188 @@
+{
+  "SG2_level1": {
+    "dimension": 2,
+    "level": 1,
+    "n_transmons_per_cell": 12,
+    "n_transmons_two_cell": 24,
+    "anchor_vertex": 5,
+    "anchor_barycentric_numerators": [
+      0,
+      0,
+      2
+    ],
+    "anchor_cartesian_coordinate": [
+      0.5,
+      0.8660254037844386
+    ],
+    "projected_Sz_matrix": [
+      [
+        [
+          0.06555138309370598,
+          0.0
+        ],
+        [
+          0.05487092785464022,
+          0.022984358232592393
+        ]
+      ],
+      [
+        [
+          0.05487092785464022,
+          -0.022984358232592393
+        ],
+        [
+          -0.06555138309370587,
+          0.0
+        ]
+      ]
+    ],
+    "logical_Ising_axis": [
+      0.05487092785464022,
+      -0.022984358232592393,
+      0.06555138309370592
+    ],
+    "local_projected_Oz_g_eff": 0.17704330851507566,
+    "effective_interaction_coefficient_over_chi": 0.007836083272491065,
+    "projected_interaction_eigenvalues_at_chi_over_J_1": [
+      -0.007836083272491065,
+      -0.007836083272491063,
+      0.007836083272491051,
+      0.007836083272491072
+    ],
+    "chi_over_2pi_MHz_assumption": 10.0,
+    "ideal_maximally_entangling_time_us": 1.5951846815974802,
+    "gate_time_definition": "Canonical ZZ controlled-phase angle pi/4 for H_eff/hbar = 2*pi*(chi/2pi)*scale*ZZ.",
+    "legacy_repository_formula_time_us": 6.380738726389921,
+    "legacy_formula_note": "The historical SG2 helper reports 1/(2*f*scale), four times the canonical pi/4 ZZ time 1/(8*f*scale). The legacy value is retained only for comparison.",
+    "chi_sweep": [
+      {
+        "chi_over_J": 0.01,
+        "lowest_four_eigenvalues_over_J": [
+          0.25360771038880586,
+          0.2536077103888207,
+          0.2537644321531366,
+          0.25376443215314204
+        ],
+        "gap_after_logical_quartet_over_J": 1.3933955256882082,
+        "off_subspace_coupling_norm_over_J": 0.00043561641579138813
+      },
+      {
+        "chi_over_J": 0.05,
+        "lowest_four_eigenvalues_over_J": [
+          0.25329273493984716,
+          0.2532927349398516,
+          0.2540763556274853,
+          0.25407635562749376
+        ],
+        "gap_after_logical_quartet_over_J": 1.3921202326797295,
+        "off_subspace_coupling_norm_over_J": 0.0021780820789569404
+      },
+      {
+        "chi_over_J": 0.1,
+        "lowest_four_eigenvalues_over_J": [
+          0.2528961185299127,
+          0.25289611852991845,
+          0.25446343407146077,
+          0.2544634340714627
+        ],
+        "gap_after_logical_quartet_over_J": 1.390510986802434,
+        "off_subspace_coupling_norm_over_J": 0.004356164157913881
+      }
+    ],
+    "interpretation": "Static ideal projection in the product logical-doublet space; not a pulsed or measured entangling gate."
+  },
+  "SG3_level1": {
+    "dimension": 3,
+    "level": 1,
+    "n_transmons_per_cell": 20,
+    "n_transmons_two_cell": 40,
+    "anchor_vertex": 9,
+    "anchor_barycentric_numerators": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "anchor_cartesian_coordinate": [
+      0.5,
+      0.28867513459481287,
+      0.816496580927726
+    ],
+    "projected_Sz_matrix": [
+      [
+        [
+          -0.047570114434392886,
+          0.0
+        ],
+        [
+          0.0033033211463739517,
+          0.026100806591467074
+        ]
+      ],
+      [
+        [
+          0.0033033211463739517,
+          -0.026100806591467074
+        ],
+        [
+          0.047570114434392866,
+          0.0
+        ]
+      ]
+    ],
+    "logical_Ising_axis": [
+      0.0033033211463739517,
+      -0.026100806591467074,
+      -0.04757011443439288
+    ],
+    "local_projected_Oz_g_eff": 0.10872129179921448,
+    "effective_interaction_coefficient_over_chi": 0.0029550798226224855,
+    "projected_interaction_eigenvalues_at_chi_over_J_1": [
+      -0.0029550798226224877,
+      -0.0029550798226224847,
+      0.0029550798226224855,
+      0.002955079822622487
+    ],
+    "chi_over_2pi_MHz_assumption": 10.0,
+    "ideal_maximally_entangling_time_us": 4.230004179347979,
+    "gate_time_definition": "Canonical ZZ controlled-phase angle pi/4 for H_eff/hbar = 2*pi*(chi/2pi)*scale*ZZ.",
+    "legacy_repository_formula_time_us": 16.920016717391917,
+    "legacy_formula_note": "The historical SG2 helper reports 1/(2*f*scale), four times the canonical pi/4 ZZ time 1/(8*f*scale). The legacy value is retained only for comparison.",
+    "chi_sweep": [
+      {
+        "chi_over_J": 0.01,
+        "lowest_four_eigenvalues_over_J": [
+          0.28092246506801094,
+          0.2809224650680375,
+          0.2809815666799606,
+          0.28098156667996604
+        ],
+        "gap_after_logical_quartet_over_J": 2.0824790907128943,
+        "off_subspace_coupling_norm_over_J": 0.00027019205371319697
+      },
+      {
+        "chi_over_J": 0.05,
+        "lowest_four_eigenvalues_over_J": [
+          0.2808038951146098,
+          0.28080389511463194,
+          0.28109940503323017,
+          0.28109940503325065
+        ],
+        "gap_after_logical_quartet_over_J": 2.0821939623455523,
+        "off_subspace_coupling_norm_over_J": 0.0013509602685659852
+      },
+      {
+        "chi_over_J": 0.1,
+        "lowest_four_eigenvalues_over_J": [
+          0.2806549911921334,
+          0.2806549911921685,
+          0.2812460226478453,
+          0.28124602264785636
+        ],
+        "gap_after_logical_quartet_over_J": 2.08183487746898,
+        "off_subspace_coupling_norm_over_J": 0.0027019205371319704
+      }
+    ],
+    "interpretation": "Static ideal projection in the product logical-doublet space; not a pulsed or measured entangling gate."
+  }
+}
