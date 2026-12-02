@@ -106,10 +106,10 @@ The legacy helper expression is four times the canonical π/4 time. Both values 
 
 ## Shared model, separate circuit gates
 
-Both geometries use
-\[
-H=D\otimes I_2-\sum_{(a,b)\in E}\left(|a\rangle\langle b|\otimes U_{ab}+|b\rangle\langle a|\otimes U_{ab}^{\dagger}\right).
-\]
+Both geometries use the same graph Hamiltonian:
+
+> H = D ⊗ I₂ − ∑₍ₐ,ᵦ₎∈E ( |a⟩⟨b| ⊗ Uₐᵦ + |b⟩⟨a| ⊗ Uₐᵦ† )
+
 The QPU source stores link matrices in canonical sorted-vertex-index orientation; the reverse Hamiltonian block uses the adjoint. That convention is also used by SG3 and must not be confused with cell-oriented conventions elsewhere.
 
 Stage 11B is an A–coupler–B three-mode re-quantized gate model. It is a link-level circuit study, not a complete 12-mode SG2 tile or 20-mode SG3 tile simulation.
