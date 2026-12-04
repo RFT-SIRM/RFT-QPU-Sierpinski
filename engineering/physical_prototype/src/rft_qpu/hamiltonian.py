@@ -5,8 +5,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
+
 from .graph import SGGraph
-from .su2 import I2, PAULI, gauge_unitary, su2_rotation
+from .su2 import I2, PAULI, su2_rotation
 
 
 @dataclass(frozen=True)
@@ -106,10 +107,30 @@ def gauge_covariance_error(
     H_gauged: np.ndarray,
     gauges: tuple[np.ndarray, ...] | list[np.ndarray],
 ) -> float:
-    G = gauge_unitary(gauges)
-    return float(np.linalg.norm(H_gauged - G @ H @ G.conj().T, ord="fro"))
+    gauge_blocks = np.asarray(gauges, dtype=np.complex128)
+    if gauge_blocks.shape != (len(gauges), 2, 2):
+        raise ValueError("gauges must contain one 2x2 matrix per vertex")
+
+    n_vertices = len(gauges)
+    h4 = np.asarray(H).reshape(n_vertices, 2, n_vertices, 2)
+    transformed = np.einsum(
+        "vsa,vawb,wbt->vswt",
+        gauge_blocks,
+        h4,
+        gauge_blocks.conj().transpose(0, 2, 1),
+        optimize=False,
+    ).reshape(H.shape)
+    return float(np.linalg.norm(H_gauged - transformed, ord="fro"))
 
 
 def time_reversal_error(H: np.ndarray, n_vertices: int) -> float:
-    J = time_reversal_unitary(n_vertices)
-    return float(np.linalg.norm(J @ H.conj() @ J.conj().T - H, ord="fro"))
+    j2 = 1j * PAULI[1]
+    h4 = np.asarray(H).reshape(n_vertices, 2, n_vertices, 2)
+    transformed = np.einsum(
+        "sa,vawb,bt->vswt",
+        j2,
+        h4.conj(),
+        j2.conj().T,
+        optimize=False,
+    ).reshape(H.shape)
+    return float(np.linalg.norm(transformed - H, ord="fro"))

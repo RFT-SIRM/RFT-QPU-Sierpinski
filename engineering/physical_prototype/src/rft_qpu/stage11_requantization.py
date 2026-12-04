@@ -14,6 +14,8 @@ import numpy as np
 from scipy.linalg import eigh
 from scipy.optimize import linear_sum_assignment
 
+from .dense_linalg import basis_overlap, project_operator
+
 from .circuit_quantization import (
     CircuitParameters,
     build_capacitance_matrix,
@@ -62,9 +64,9 @@ def diagonalize_local_coupler(
 
     energies, vectors = eigh(h_local, check_finite=True)
     energies = np.asarray(energies - energies[0], dtype=float)
-    n_eigen = vectors.conj().T @ n_op @ vectors
-    cos_eigen = vectors.conj().T @ cos_phi @ vectors
-    sin_eigen = vectors.conj().T @ sin_phi @ vectors
+    n_eigen = project_operator(vectors, n_op)
+    cos_eigen = project_operator(vectors, cos_phi)
+    sin_eigen = project_operator(vectors, sin_phi)
     return LocalCouplerPoint(
         flux_Phi0=flux,
         charge_cutoff=int(charge_cutoff),
@@ -83,7 +85,7 @@ def _align_new_basis(old: LocalCouplerPoint, new: LocalCouplerPoint):
     """Match new eigenvectors to old states and remove arbitrary eigenvector phases."""
     if old.eigenvectors.shape != new.eigenvectors.shape:
         raise ValueError("old and new bases must use the same charge cutoff")
-    overlap = old.eigenvectors.conj().T @ new.eigenvectors
+    overlap = basis_overlap(old.eigenvectors, new.eigenvectors)
     probabilities = np.abs(overlap) ** 2
     rows, cols = linear_sum_assignment(-probabilities)
     new_index_for_old = np.empty(probabilities.shape[0], dtype=int)
@@ -91,7 +93,7 @@ def _align_new_basis(old: LocalCouplerPoint, new: LocalCouplerPoint):
 
     vectors = new.eigenvectors[:, new_index_for_old].copy()
     energies = new.energies_MHz[new_index_for_old].copy()
-    matched = old.eigenvectors.conj().T @ vectors
+    matched = basis_overlap(old.eigenvectors, vectors)
     diagonal = np.diag(matched)
     phases = np.ones(diagonal.shape, dtype=np.complex128)
     nonzero = np.abs(diagonal) > 1e-14
@@ -100,10 +102,10 @@ def _align_new_basis(old: LocalCouplerPoint, new: LocalCouplerPoint):
 
     # Re-express operators in the reordered, phase-aligned eigenbasis.
     charges, n_op, cos_phi, sin_phi = charge_operators(old.charge_cutoff)
-    n_aligned = vectors.conj().T @ n_op @ vectors
-    cos_aligned = vectors.conj().T @ cos_phi @ vectors
-    sin_aligned = vectors.conj().T @ sin_phi @ vectors
-    aligned_overlap = old.eigenvectors.conj().T @ vectors
+    n_aligned = project_operator(vectors, n_op)
+    cos_aligned = project_operator(vectors, cos_phi)
+    sin_aligned = project_operator(vectors, sin_phi)
+    aligned_overlap = basis_overlap(old.eigenvectors, vectors)
     state_overlap = np.abs(np.diag(aligned_overlap)) ** 2
     return {
         "new_index_for_old": new_index_for_old,
@@ -178,7 +180,7 @@ def analyze_bias_requantization(
             old_subspace = old.eigenvectors[:, :count]
             new_subspace = aligned["eigenvectors"][:, :count]
             singular_values = np.linalg.svd(
-                old_subspace.conj().T @ new_subspace, compute_uv=False
+                basis_overlap(old_subspace, new_subspace), compute_uv=False
             )
             principal_min = float(np.min(singular_values))
             state_overlaps = aligned["state_overlap_probability"][:count]
