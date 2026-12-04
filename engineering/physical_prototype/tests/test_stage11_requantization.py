@@ -3,6 +3,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from rft_qpu.dense_linalg import basis_overlap
+
 from rft_qpu.circuit_quantization import CircuitParameters
 from rft_qpu.stage11_requantization import (
     analyze_bias_requantization,
@@ -15,7 +17,7 @@ def test_explicit_flux_requantization_is_hermitian_and_normalized():
     point = diagonalize_local_coupler(params, 0.259343676252319, 8)
     assert point.energies_MHz.shape == (17,)
     assert np.all(np.diff(point.energies_MHz) >= 0)
-    assert np.allclose(point.eigenvectors.conj().T @ point.eigenvectors, np.eye(17), atol=1e-11)
+    assert np.allclose(basis_overlap(point.eigenvectors, point.eigenvectors), np.eye(17), atol=1e-11)
     for op in (point.n_matrix, point.cos_matrix, point.sin_matrix):
         assert np.allclose(op, op.conj().T, atol=1e-10)
 

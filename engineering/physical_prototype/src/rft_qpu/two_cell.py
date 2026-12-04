@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .dense_linalg import dense_matmul, project_operator, trace_product
+
 from .analysis import analyze_level
 from .controls import local_spin_operator
 from .graph import build_sg_graph
@@ -11,7 +13,7 @@ from .su2 import PAULI
 
 
 def _pauli_vector(matrix: np.ndarray) -> np.ndarray:
-    return np.array([float(np.real(np.trace(matrix @ sigma)) / 2.0) for sigma in PAULI])
+    return np.array([float(np.real(trace_product(matrix, sigma)) / 2.0) for sigma in PAULI])
 
 
 def analyze_two_cell_interaction(
@@ -42,16 +44,19 @@ def analyze_two_cell_interaction(
 
     O_z = local_spin_operator(graph.n_vertices, anchor_vertex, 2)
     S_z = O_z / 2.0
-    projected_S_z = P.conj().T @ S_z @ P
+    projected_S_z = project_operator(P, S_z)
     projected_vector = _pauli_vector(projected_S_z)
     control_strength = float(2.0 * np.linalg.norm(projected_vector))
     effective_interaction_scale = float(np.linalg.norm(projected_vector) ** 2)
 
     product_basis = np.kron(P, P)
-    product_projector = product_basis @ product_basis.conj().T
     interaction_unit = np.kron(S_z, S_z)
-    projected_unit_interaction = product_basis.conj().T @ interaction_unit @ product_basis
+    projected_unit_interaction = project_operator(product_basis, interaction_unit)
     projected_spectrum = np.linalg.eigvalsh(projected_unit_interaction)
+    interaction_on_basis = dense_matmul(interaction_unit, product_basis)
+    leakage_basis_per_unit = interaction_on_basis - dense_matmul(
+        product_basis, projected_unit_interaction
+    )
 
     identity2 = np.eye(2, dtype=np.complex128)
     cell_identity = np.eye(H.shape[0], dtype=np.complex128)
@@ -61,7 +66,7 @@ def analyze_two_cell_interaction(
         full_H = np.kron(H, cell_identity) + np.kron(cell_identity, H) + H_int
         full_values = np.linalg.eigvalsh(full_H)
         leakage_coupling = float(
-            np.linalg.norm((np.eye(full_H.shape[0]) - product_projector) @ H_int @ product_basis, ord=2)
+            abs(float(chi_over_J)) * np.linalg.norm(leakage_basis_per_unit, ord=2)
         )
         scenarios.append({
             "chi_over_J": float(chi_over_J),

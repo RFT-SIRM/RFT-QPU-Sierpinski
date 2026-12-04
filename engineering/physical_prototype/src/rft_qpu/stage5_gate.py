@@ -19,6 +19,8 @@ import numpy as np
 from scipy.linalg import eigh, expm
 from scipy.optimize import brentq, least_squares
 
+from .dense_linalg import project_operator, spectral_reconstruction
+
 from .circuit_quantization import (
     CircuitParameters,
     build_capacitance_matrix,
@@ -241,8 +243,8 @@ def build_fixed_basis_model(charge_cutoff: int = 10, levels_kept: int = 5) -> Fi
               - ej_c_eff * shifted_cos)
     _ec, v_c = eigh(h_c_dc)
     v_c = v_c[:, :levels_kept]
-    cos_fixed = v_c.conj().T @ cos_phi @ v_c
-    sin_fixed = v_c.conj().T @ sin_phi @ v_c
+    cos_fixed = project_operator(v_c, cos_phi)
+    sin_fixed = project_operator(v_c, sin_phi)
     ej0, phase0 = squid_parameters(
         flux_dc, params.ej_c_sum_MHz, params.squid_asymmetry
     )
@@ -302,7 +304,7 @@ def propagate_gate(model: FixedBasisModel, pulse: GatePulse, steps_per_period: i
         raise ValueError("duration could not be represented on this time grid")
 
     half_phase = np.exp(-1j * 2.0 * math.pi * model.eigenvalues_MHz * dt / 2.0)
-    u_static_half = (model.eigenvectors * half_phase) @ model.eigenvectors.conj().T
+    u_static_half = spectral_reconstruction(model.eigenvectors, half_phase)
     psi = model.logical_basis.copy()
     stride = track_stride if track_stride is not None else max(1, steps_per_period // 24)
     max_coupler = np.zeros(4, dtype=float)

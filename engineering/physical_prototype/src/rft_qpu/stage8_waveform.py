@@ -12,6 +12,8 @@ import math
 import numpy as np
 from scipy.linalg import expm
 
+from .dense_linalg import spectral_reconstruction
+
 from .stage5_gate import (
     FixedBasisModel,
     build_fixed_basis_model,
@@ -92,7 +94,7 @@ def propagate_chirped_gate(
         raise ValueError("duration is not representable on this time grid")
 
     half_phase = np.exp(-1j * math.pi * model.eigenvalues_MHz * dt)
-    u_static_half = (model.eigenvectors * half_phase) @ model.eigenvectors.conj().T
+    u_static_half = spectral_reconstruction(model.eigenvectors, half_phase)
     psi = model.logical_basis.copy()
     levels = model.dimension_per_mode
     stride = track_stride if track_stride is not None else max(1, steps_per_period // 12)

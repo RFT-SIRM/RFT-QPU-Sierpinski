@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .dense_linalg import trace_product
+
 from .graph import SGGraph
 from .su2 import PAULI
 
@@ -29,7 +31,7 @@ def pauli_coefficient_matrix(projected: list[np.ndarray] | tuple[np.ndarray, ...
     result = np.zeros((len(projected), 3), dtype=float)
     for i, matrix in enumerate(projected):
         for j, sigma in enumerate(PAULI):
-            result[i, j] = float(np.real(np.trace(matrix @ sigma)) / 2.0)
+            result[i, j] = float(np.real(trace_product(matrix, sigma)) / 2.0)
     return result
 
 
@@ -39,14 +41,35 @@ def analyze_control_family(
     vertex: int | None = None,
 ) -> dict:
     Q = eigenvectors[:, :2]
-    if vertex is None:
-        physical_ops = [global_spin_operator(n_vertices, axis) for axis in range(3)]
-        label = "global"
-    else:
-        physical_ops = [local_spin_operator(n_vertices, vertex, axis) for axis in range(3)]
-        label = f"local_vertex_{vertex}"
+    q_blocks = Q.reshape(n_vertices, 2, 2)
 
-    projected = [Q.conj().T @ O @ Q for O in physical_ops]
+    if vertex is None:
+        label = "global"
+        projected = [
+            np.einsum(
+                "vsa,st,vtb->ab",
+                q_blocks.conj(),
+                sigma,
+                q_blocks,
+                optimize=False,
+            )
+            for sigma in PAULI
+        ]
+    else:
+        if not 0 <= vertex < n_vertices:
+            raise IndexError("vertex index out of range")
+        label = f"local_vertex_{vertex}"
+        qv = q_blocks[vertex]
+        projected = [
+            np.einsum(
+                "sa,st,tb->ab",
+                qv.conj(),
+                sigma,
+                qv,
+                optimize=False,
+            )
+            for sigma in PAULI
+        ]
     coefficients = pauli_coefficient_matrix(projected)
     singular_values = np.linalg.svd(coefficients, compute_uv=False)
     rank = int(np.linalg.matrix_rank(coefficients, tol=1e-10))

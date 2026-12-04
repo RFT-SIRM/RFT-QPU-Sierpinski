@@ -14,6 +14,8 @@ from scipy.constants import elementary_charge as E_CHARGE, Planck as PLANCK
 from scipy.linalg import eigh
 from scipy.optimize import brentq
 
+from .dense_linalg import project_operator
+
 
 @dataclass(frozen=True)
 class CircuitParameters:
@@ -72,9 +74,9 @@ def local_transmon(ec_MHz: float, ej_MHz: float, phase_offset: float, cutoff: in
     energies, vectors = eigh(h_local)
     return (
         energies,
-        vectors.conj().T @ n_op @ vectors,
-        vectors.conj().T @ cos_phi @ vectors,
-        vectors.conj().T @ sin_phi @ vectors,
+        project_operator(vectors, n_op),
+        project_operator(vectors, cos_phi),
+        project_operator(vectors, sin_phi),
     )
 
 
