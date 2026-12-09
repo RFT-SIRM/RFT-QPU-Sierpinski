@@ -224,3 +224,66 @@ def test_sg3_levels_one_through_five_spectral_regression():
         assert r["best_local_control"]["rank"] == 3
         assert r["max_low_eigenpair_residual"] < 1e-10
         assert r["low_eigenvector_orthogonality_error_fro"] < 1e-10
+
+
+
+def test_kramers_site_weights_replace_per_vertex_svd_for_sg2_and_sg3():
+    from rft_qpu.controls import (
+        analyze_control_family,
+        best_local_control_site,
+        kramers_site_weights,
+    )
+    from rft_qpu.graph import build_sg_graph
+    from rft_qpu.hamiltonian import graph_hamiltonian as sg2_hamiltonian
+    from rft_qpu.sg3 import analyze_controls, lowest_spectrum
+
+    sg2 = build_sg_graph(1)
+    sg2_values, sg2_vectors = np.linalg.eigh(sg2_hamiltonian(sg2))
+    sg2_weights = kramers_site_weights(sg2_vectors, sg2.n_vertices)
+    assert sg2_weights is not None
+    direct_sg2 = np.asarray([
+        analyze_control_family(sg2_vectors, sg2.n_vertices, vertex)["singular_values"]
+        for vertex in range(sg2.n_vertices)
+    ])
+    np.testing.assert_allclose(
+        direct_sg2, np.repeat(sg2_weights[:, None], 3, axis=1),
+        rtol=1e-10, atol=1e-13,
+    )
+    sg2_best = best_local_control_site(sg2, sg2_vectors)
+    assert sg2_best["vertex"] == int(np.argmax(sg2_weights))
+
+    sg3 = build_sg_simplex_graph(3, 2)
+    sg3_values, sg3_vectors, _ = lowest_spectrum(sg3, k=8)
+    sg3_weights = kramers_site_weights(sg3_vectors, sg3.n_vertices)
+    assert sg3_weights is not None
+    sg3_controls = analyze_controls(sg3, sg3_vectors)
+    np.testing.assert_allclose(
+        sg3_controls["local_singular_values"],
+        np.repeat(sg3_weights[:, None], 3, axis=1),
+        rtol=1e-10, atol=1e-13,
+    )
+    assert sg3_controls["best_local"]["vertex"] == int(np.argmax(sg3_weights))
+    assert abs(
+        sg3_controls["best_local"]["g_eff"] - sg3_weights.max()
+    ) < 1e-12
+
+    rng = np.random.default_rng(20261210)
+    arbitrary = rng.normal(size=(2 * sg3.n_vertices, 2)) + 1j * rng.normal(
+        size=(2 * sg3.n_vertices, 2)
+    )
+    arbitrary, _ = np.linalg.qr(arbitrary)
+    assert kramers_site_weights(arbitrary, sg3.n_vertices) is None
+
+
+def test_sg3_level_four_uses_sparse_spectrum_without_changing_gap():
+    from scipy.sparse import issparse
+    from rft_qpu.sg3 import lowest_spectrum
+
+    graph = build_sg_simplex_graph(3, 4)
+    values, vectors, hamiltonian = lowest_spectrum(graph, k=8)
+    assert issparse(hamiltonian)
+    assert values.shape == (8,)
+    assert abs((values[2] - values[1]) - 0.016785072334502993) < 2e-10
+    residual = hamiltonian @ vectors - vectors * values[np.newaxis, :]
+    assert np.max(np.linalg.norm(residual, axis=0)) < 1e-10
+    assert np.linalg.norm(vectors.conj().T @ vectors - np.eye(8)) < 1e-10

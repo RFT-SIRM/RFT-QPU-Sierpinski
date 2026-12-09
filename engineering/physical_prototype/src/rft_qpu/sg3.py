@@ -21,6 +21,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import eigsh
 
+from .controls import kramers_site_weights
+
 I2 = np.eye(2, dtype=np.complex128)
 SIGMA_X = np.array([[0, 1], [1, 0]], dtype=np.complex128)
 SIGMA_Y = np.array([[0, -1j], [1j, 0]], dtype=np.complex128)
@@ -310,7 +312,7 @@ def _orthonormalize_kramers_pairs(H, values: np.ndarray, vectors: np.ndarray,
 
 def lowest_spectrum(graph: SGSimplexGraph, theta: float = math.pi/2, k: int = 8):
     dim = 2 * graph.n_vertices
-    if dim <= 2048:
+    if dim <= 512:
         H = graph_hamiltonian(graph, theta, sparse=False)
         vals, vecs = np.linalg.eigh(H)
         return vals[:min(k, dim)], vecs[:, :min(k, dim)], H
@@ -346,15 +348,42 @@ def analyze_controls(graph: SGSimplexGraph, eigenvectors: np.ndarray):
     Q = eigenvectors[:, :2]
     global_coeff = projected_coefficients(Q, graph.n_vertices, None)
     global_sv = np.linalg.svd(global_coeff, compute_uv=False)
-    best = None
-    local_singular_values = []
-    for v in range(graph.n_vertices):
-        coeff = projected_coefficients(Q, graph.n_vertices, v)
+
+    weights = kramers_site_weights(Q, graph.n_vertices)
+    if weights is not None:
+        # Every site's three local singular values equal its Kramers weight.
+        # Only the winning site's coefficient matrix needs a full SVD.
+        best_vertex = int(np.argmax(weights))
+        coeff = projected_coefficients(Q, graph.n_vertices, best_vertex)
         sv = np.linalg.svd(coeff, compute_uv=False)
-        local_singular_values.append(sv)
-        candidate = {"vertex": v, "singular_values": sv.tolist(), "rank": int(np.linalg.matrix_rank(coeff, tol=1e-10)), "g_eff": float(sv[-1]), "coefficient_matrix": coeff.tolist()}
-        if best is None or candidate["g_eff"] > best["g_eff"]:
-            best = candidate
+        best = {
+            "vertex": best_vertex,
+            "singular_values": sv.tolist(),
+            "rank": int(np.linalg.matrix_rank(coeff, tol=1e-10)),
+            "g_eff": float(sv[-1]),
+            "coefficient_matrix": coeff.tolist(),
+        }
+        local_singular_values = np.repeat(weights[:, None], 3, axis=1)
+    else:
+        # General fallback for a basis that does not satisfy the local
+        # Kramers Gram identity.
+        best = None
+        local_singular_values = []
+        for v in range(graph.n_vertices):
+            coeff = projected_coefficients(Q, graph.n_vertices, v)
+            sv = np.linalg.svd(coeff, compute_uv=False)
+            local_singular_values.append(sv)
+            candidate = {
+                "vertex": v,
+                "singular_values": sv.tolist(),
+                "rank": int(np.linalg.matrix_rank(coeff, tol=1e-10)),
+                "g_eff": float(sv[-1]),
+                "coefficient_matrix": coeff.tolist(),
+            }
+            if best is None or candidate["g_eff"] > best["g_eff"]:
+                best = candidate
+        local_singular_values = np.asarray(local_singular_values)
+
     return {
         "global": {"coefficient_matrix": global_coeff.tolist(), "singular_values": global_sv.tolist(), "rank": int(np.linalg.matrix_rank(global_coeff, tol=1e-10)), "condition_number": float(global_sv[0]/global_sv[-1]) if global_sv[-1] else float("inf"), "g_eff": float(global_sv[-1])},
         "best_local": best,
