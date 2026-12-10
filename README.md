@@ -2,7 +2,7 @@
 
 > **Two peer geometry alternatives for one SU(2) quantum-processing concept: 2D SG2 and 3D SG3.**
 
-**RFT-SIRM · Public numerical research record · Updated 2 December 2026**
+**RFT-SIRM · Public numerical research record · Updated 10 December 2026**
 
 This repository maintains both a two-dimensional Sierpiński gasket (SG2) and a three-dimensional Sierpiński tetrahedron (SG3). They are parallel geometric alternatives, not a replacement sequence. Each has its own graph, Hamiltonian, level-1 device mapping, calculations, figures, scaling data, two-cell projection and engineering blockers. Both share a two-component site degree of freedom, non-commuting SU(2) edge transports, a single-excitation graph Hamiltonian and a candidate two-dimensional low-energy logical subspace.
 
@@ -91,6 +91,18 @@ At every matched level, the ideal SG3 spectral gap is larger, but its best local
 | 4 | 0.0158635913 | 0.0167850723 | 0.0179900178 | 0.0042229050 |
 | 5 | 0.0029855110 | 0.0030276185 | 0.0150851774 | 0.0019091901 |
 
+## Numerical implementation and validation
+
+The 10 December [spectral-analysis update (PR #9)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/pull/9) changes the numerical implementation, not the graph construction, link transports or SU(2) Hamiltonian.
+
+For an orthonormal Kramers pair, let `Q_v` be its local 2×2 block at vertex `v`. When `Q_v† Q_v = w_v I₂`, all three singular values of the local projected-control map equal `w_v = ||Q_v||_F² / 2`. The `kramers_site_weights()` routine checks this identity numerically (relative tolerance `1e-10`) and uses the scalar weights to rank control sites, avoiding a separate 3×3 SVD at every vertex. It computes the full SVD for the selected site and retains the general per-vertex SVD path when the identity check fails.
+
+For SG3, `lowest_spectrum()` uses dense diagonalization for Hamiltonian dimensions up to 512 and SciPy's sparse Hermitian eigensolver (`scipy.sparse.linalg.eigsh`) above that threshold. In the reported SG3 levels 1–5, levels 1–3 therefore use the dense path and levels 4–5 use the sparse path.
+
+Regression tests compare the Kramers weights with direct per-vertex SVD results for SG2 and SG3, verify the fallback for a generic two-column basis, and check the SG3 level-4 sparse gap, eigenpair residuals and orthogonality.
+
+A [diagnostic benchmark](engineering/physical_prototype/scripts/benchmark_sg3_spectral_compression.py) compares dense and sparse spectral runs at SG3 levels 3 and 4, and direct versus Kramers-reduced local-control scans at level 4. Timings depend on the CPU, BLAS, SciPy version and thread configuration; they are not hardware-performance claims.
+
 ## Two-cell alternatives
 
 At χ/(2π) = 10 MHz, the canonical ZZ controlled-phase time for phase π/4 is:
@@ -130,6 +142,7 @@ No chip has been fabricated or measured. No measured gate fidelity, tape-out rea
 | [SG2 physical realization](engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md) | 2D circuit mapping |
 | [SG3 architecture](engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md) | 3D graph and engineering gates |
 | [SG3 results](engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md) | SG3 levels 1–5 and two-cell results |
+| [Spectral-compression benchmark](engineering/physical_prototype/scripts/benchmark_sg3_spectral_compression.py) | Dense/sparse spectrum and direct/Kramers-reduced control timings |
 | [Engineering package](engineering/physical_prototype/README.md) | Reproduction and stage map |
 | [PATENT_SPEC.md](PATENT_SPEC.md) | Public technical disclosure |
 | [PATENTS.md](PATENTS.md) | Supplemental patent grant and status |
