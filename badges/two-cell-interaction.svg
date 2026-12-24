@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" role="img" aria-label="Two-cell interaction, static ZZ projection">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3157"/><stop offset="1" stop-color="#0D1932"/></linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#68B7FF" stop-opacity=".95"/><stop offset=".48" stop-color="#68B7FF" stop-opacity=".28"/><stop offset="1" stop-color="#68B7FF" stop-opacity=".72"/></linearGradient>
-    <linearGradient id="stripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68B7FF"/><stop offset="1" stop-color="#68B7FF" stop-opacity=".42"/></linearGradient>
-  </defs>
-  <rect x=".5" y=".5" width="167" height="33" rx="6" fill="url(#bg)" stroke="url(#rim)" stroke-width="1"/>
-  <rect x="1.5" y="1.5" width="165" height="31" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>
-  <path d="M6.5 1.5h-1.5a3.5 3.5 0 0 0-3.5 3.5v24a3.5 3.5 0 0 0 3.5 3.5h1.5z" fill="url(#stripe)"/>
-  <g transform="translate(9 9)" fill="none" stroke="#68B7FF" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3" width="5" height="8" rx=".7"/><rect x="9.5" y="3" width="5" height="8" rx=".7"/><path d="M6.5 7h3M4 11v2.2h8V11"/></g>
-  <path d="M31 6v22" stroke="#68B7FF" stroke-opacity=".23"/>
-  <text x="37" y="12.1" fill="#68B7FF" font-family="Arial,Helvetica,sans-serif" font-size="6.25" font-weight="700" letter-spacing=".52">TWO-CELL INTERACTION</text>
-  <text x="37" y="24.5" fill="#F4F7FC" font-family="Arial,Helvetica,sans-serif" font-size="8.25" font-weight="700" letter-spacing=".04">STATIC ZZ PROJECTION</text>
-  <path d="m157 14 3 3-3 3m3-3h-5" fill="none" stroke="#68B7FF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" role="img" aria-label="Two-cell static logical-subspace interaction projection">
+<defs>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#192E4C"/><stop offset=".52" stop-color="#101D35"/><stop offset="1" stop-color="#0B172A"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B5A0FF" stop-opacity=".72"/><stop offset=".48" stop-color="#F4F8FF" stop-opacity=".6"/><stop offset="1" stop-color="#B5A0FF"/></linearGradient>
+</defs>
+<rect x="1.1" y="1.1" width="165.8" height="31.8" rx="8" fill="url(#panel)" stroke="url(#rim)" stroke-width="1.35"/>
+<rect x="2.8" y="3" width="3" height="28" rx="1.5" fill="#B5A0FF" opacity=".82"/>
+<path d="M9 5.2H151" stroke="#FFFFFF" stroke-opacity=".065" stroke-width=".7"/>
+<circle cx="18" cy="17" r="7.1" fill="#B5A0FF" fill-opacity=".12" stroke="#B5A0FF" stroke-opacity=".67" stroke-width=".8"/>
+<g transform="translate(2 1)" fill="none" stroke="#B5A0FF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="5" height="8" rx=".7"/><rect x="17" y="12" width="5" height="8" rx=".7"/><path d="M15 16h2m-1-2 2 2-2 2"/></g>
+<text x="29" y="12.4" font-family="Arial,Helvetica,sans-serif" font-size="6.1" font-weight="700" letter-spacing=".88" fill="#B5A0FF">TWO-CELL MODEL</text>
+<text x="29" y="25.2" font-family="Arial,Helvetica,sans-serif" font-size="8.8" font-weight="700" letter-spacing=".06" fill="#F3F6FC">STATIC ZZ PROJECTION</text>
+<path d="M151 17h9m-4-4 4 4-4 4" fill="none" stroke="#B5A0FF" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+<circle cx="156" cy="8" r="1" fill="#B5A0FF" opacity=".75"/>
 </svg>
