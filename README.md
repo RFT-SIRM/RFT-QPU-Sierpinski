@@ -1,10 +1,14 @@
-# RFT-QPU-Sierpinski
+<h1 align="center">RFT-QPU-Sierpinski</h1>
 
-[![CI](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml)
-[![Latest published release](https://img.shields.io/github/v/release/RFT-SIRM/RFT-QPU-Sierpinski)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/releases/latest)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312063.svg)](https://doi.org/10.5281/zenodo.25312063)
-[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+<p align="center"><sub>RFT-SIRM / NON-ABELIAN SPINOR NETWORK / SG2 + SG3 GEOMETRIES</sub></p>
+
+<p align="center">
+<a href="docs/ARCHITECTURE.md#4-sg2-triangular-gasket"><img src="badges/sg2-triangular.svg" width="151" height="31" alt="SG2 triangular, 2D gasket graph"></a>&nbsp;&nbsp;<a href="engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md#3-level-1-tetrahedral-tile"><img src="badges/sg3-tetrahedral.svg" width="151" height="31" alt="SG3 tetrahedral, 3D gasket graph"></a>&nbsp;&nbsp;<a href="docs/ARCHITECTURE.md#2-common-mathematical-substrate"><img src="badges/su2-spinor-model.svg" width="151" height="31" alt="SU(2) spinor model, non-commuting edge links"></a>&nbsp;&nbsp;<a href="docs/ARCHITECTURE.md#3-ideal-low-energy-subspace"><img src="badges/kramers-doublet.svg" width="151" height="31" alt="Kramers doublet, candidate logical pair"></a>&nbsp;&nbsp;<a href="COMPARISON.md#2-matched-level-numerical-data"><img src="badges/spectral-tradeoff.svg" width="151" height="31" alt="Spectral trade-off, gap control and modes"></a>
+</p>
+
+<p align="center">
+<a href="engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md#5-logical-doublet-and-controls"><img src="badges/projected-controls.svg" width="151" height="31" alt="Projected controls, local logical axes"></a>&nbsp;&nbsp;<a href="engineering/physical_prototype/results/sg3/sg2_sg3_two_cell_comparison.json"><img src="badges/two-cell-interaction.svg" width="151" height="31" alt="Two-cell interaction, static ZZ projection"></a>&nbsp;&nbsp;<a href="engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md"><img src="badges/arithion-exact-audit.svg" width="151" height="31" alt="Arithion exact audit, graph gauge and Laplacian"></a>&nbsp;&nbsp;<a href=".github/workflows/test.yml"><img src="badges/ci-regression.svg" width="151" height="31" alt="CI regression, tests Floquet and benchmark"></a>&nbsp;&nbsp;<a href="docs/VALIDATION_PLAN.md"><img src="badges/validation-roadmap.svg" width="151" height="31" alt="Validation roadmap, model to device gates"></a>
+</p>
 
 > **A non-Abelian spinor-network architecture on self-similar graphs, with a proposed superconducting-transmon realization.**
 
