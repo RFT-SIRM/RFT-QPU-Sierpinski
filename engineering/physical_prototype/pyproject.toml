@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rft-qpu-prototype"
-version = "0.1.0"
-description = "Reproducible engineering model and hardware mapping for an SG SU(2) logical-qubit demonstrator"
+version = "0.2.0"
+description = "Reproducible SG2/SG3 engineering models, hardware mapping, and exact Arithion audit integration"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 

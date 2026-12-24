@@ -1,10 +1,10 @@
-# Repository status — public-release preparation
+# Repository status — v1.1.0 public software release
 
-**Review date:** 12 November 2026  
+**Review date:** 24 December 2026  
 **Repository:** RFT-SIRM/RFT-QPU-Sierpinski  
 **Default branch:** main  
-**Baseline before this documentation update:** 89bdb6d9b02989bdbe01f643d1156419dbbb056b  
-**Engineering checkpoint:** v0.4-rc1 numerical-model pre-release  
+**Baseline before v1.1.0 integration:** fc4fcfd2710cd5730da653fade454da71a07a28a  
+**Repository release:** v1.1.0  
 **Project author attribution:** Evgeny Zaprudnov
 
 ## Publication and licence
@@ -34,6 +34,7 @@ The level-1 mapping contains 6 graph sites, 9 graph edges, 3 selected non-commut
 | Nine-tone plan | 73 primary and 653 conditional warnings; zero minimum primary margin | Not cleared for simultaneous operation |
 | Stage 11B baseline | Tracked three-mode A–coupler–B JSON/NPZ and 120/240/480 time-grid comparisons | Closed-system numerical baseline |
 | Stage 11B local retune | Five-level 480-grid metrics; six-level 480-grid comparison; seven-level 120-grid spot check | Reported local result; raw retune JSON/NPZ not tracked |
+| Arithion + SG2 sparse integration | Exact graph/Laplacian and rational SU(2) audits; shared CSR/eigsh path at SG2 level 5; dense/sparse regression and benchmark | CI-validated software integration; not a hardware result |
 | Fabricated/measured hardware | No chip, measured T1/T2, measured gate fidelity or independent hardware qualification recorded | Not demonstrated |
 
 ## Stage 11B local retune
@@ -53,6 +54,7 @@ At five retained levels and 480 steps per period, the reported projected process
 - Merged Stage 11B PR #5: GitHub Actions run #23 succeeded on its reviewed PR head.
 - Previous documentation PR #6 and its post-merge workflow completed successfully.
 - Public-release baseline db606c428183aab0b637ce449d08b604d260e0e4 passed GitHub Actions run #29: 78 tests plus the level-1, two-cell and graph-wide qutrit/Floquet reproduction steps succeeded.
+- Arithion/SG2 integration PR #10 passed GitHub Actions run [51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972), including the full repository/prototype tests, level-1 reproduction, two-cell calculation, Floquet audit, and before/after benchmark.
 
 A passing software suite validates the encoded computation and tests only. It does not establish physical feasibility, yield, hardware fidelity, fault tolerance or tape-out readiness.
 
@@ -68,6 +70,14 @@ A passing software suite validates the encoded computation and tests only. It do
 8. Add open-system T1/T2, thermal, relaxation, dephasing, leakage and spectator models.
 9. Replace assumed circuit parameters with layout extraction and independent EM/circuit-QED review.
 10. Fabricate and characterize the one-cell and two-cell demonstrators before making hardware or protection claims.
+
+## Release record
+
+- Repository version: v1.1.0.
+- Zenodo record: https://doi.org/10.5281/zenodo.25312064.
+- Version tag: https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/tree/v1.1.0.
+- Arithion dependency: v0.2.1 at commit 57f6454d4caecd32f795beae703561c881d8bdf8.
+- CI and benchmark: run 51479040972; the JSON and SVG are retained as the `arithion-qpu-integration-benchmark` artifact.
 
 ## Related documents
 

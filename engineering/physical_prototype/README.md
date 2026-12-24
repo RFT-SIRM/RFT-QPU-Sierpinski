@@ -1,4 +1,4 @@
-# RFT-QPU-Sierpinski — engineering model package v0.4-rc1
+# RFT-QPU-Sierpinski — engineering model package v0.2.0 (repository release v1.1.0)
 
 **Release channel:** public research and engineering baseline under BUSL-1.1 with a supplemental patent grant. This package is a numerical and circuit-model record, not a fabricated device, foundry package, tape-out release or experimental hardware result.
 
@@ -12,10 +12,10 @@ The package contains the level-1 Sierpiński SU(2) graph model and proposed 12-t
 
 From the repository root:
 
-    python -m pip install -e 'engineering/physical_prototype[test]'
+    python -m pip install -e 'engineering/physical_prototype[test,engine-audit]'
     python -m pytest -q tests engineering/physical_prototype/tests
 
-Historical local pre-release preparation used Python 3.14.2 and recorded 75 passing tests. The public-release baseline commit db606c428183aab0b637ce449d08b604d260e0e4 passed GitHub Actions run #29 on Python 3.11: 78 tests passed, and the level-1 device, two-cell interaction, and graph-wide qutrit/Floquet reproductions all succeeded. This is software/model verification, not hardware qualification.
+Historical local pre-release preparation used Python 3.14.2 and recorded 75 passing tests. The v1.1.0 release candidate passed GitHub Actions run [51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972), including the complete test suite, level-1 device calculation, two-cell projection, graph-wide Floquet audit, and SG2 before/after benchmark. This is software/model verification, not hardware qualification.
 
 ## Stage map
 
@@ -48,6 +48,12 @@ The A–coupler–B model is a three-mode gate subsystem. It is not the full 12-
 The SG2 low-spectrum analysis now uses the shared SG2/SG3 solver: dense Hermitian diagonalization through dimension 512 and sparse CSR/eigsh above that threshold. The pinned Arithion v0.2.1 audit checks the finite SG2 graph order, integer Laplacian, exact rational SU(2) connection structure, and an interval enclosure for the default pi/2 link coefficient. The benchmark records before/after numerical equivalence, residuals, timing, and storage. See [the integration audit](docs/ARITHION_INTEGRATION_AUDIT.md).
 
 This is a software/numerical-model improvement. Arithion is not used as the sparse eigensolver, and no hardware performance or measured-gate claim follows.
+
+## Arithion exact audit and shared SG2 sparse-spectrum benchmark
+
+The optional `engine-audit` extra installs Arithion v0.2.1 at a fixed commit. Its checks are independent exact finite-structure audits; Arithion is not the numerical eigensolver. The SG2 analysis uses the repository's shared SG2/SG3 eigensolver and selects CSR/eigsh above Hilbert dimension 512.
+
+The reproducible CI comparison at SG2 level 5 measured 0.187443 s for the dense baseline and 0.093489 s for the shared path (2.005x on that hosted runner). Hamiltonian storage fell from 8,573,184 to 88,852 bytes (96.49x), with a maximum first-eight-eigenvalue absolute difference of 5.31e-15. Level 4 remains dense and ran slower because the shared path adds checks; it is not claimed as a speedup. See [the complete audit](docs/ARITHION_INTEGRATION_AUDIT.md) and the [CI benchmark artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066).
 
 ## Current physical blockers
 

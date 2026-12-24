@@ -1,13 +1,37 @@
 cff-version: 1.2.0
-message: "Please cite the RFT-QPU-Sierpinski research and engineering repository. Project author attribution: Evgeny Zaprudnov. The project is licensed under BUSL-1.1 with a supplemental patent grant; see LICENSE and PATENTS.md."
-title: "RFT-QPU-Sierpinski"
-version: "0.4.0-rc1"
-date-released: 2026-11-12
+message: "Please cite the archived RFT-QPU-Sierpinski software record using the DOI below. For a version-specific citation, use the DOI shown on the corresponding Zenodo release."
+title: "RFT-QPU-Sierpinski: Gauge-Covariant Sierpinski SU(2) Quantum-Processing Models"
 type: software
-url: https://github.com/RFT-SIRM/RFT-QPU-Sierpinski
-repository-code: https://github.com/RFT-SIRM/RFT-QPU-Sierpinski
+version: "1.1.0"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25312064"
 license: "BUSL-1.1"
+url: "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"
+repository-code: "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"
 authors:
   - family-names: "Zaprudnov"
     given-names: "Evgeny"
     affiliation: "RFT-SIRM"
+abstract: >-
+  RFT-QPU-Sierpinski is a finite-graph numerical research and engineering
+  repository for two parallel Sierpinski geometries: the two-dimensional
+  gasket (SG2) and three-dimensional tetrahedral gasket (SG3). It contains
+  gauge-covariant SU(2) graph Hamiltonians, ideal spectral and projected-control
+  calculations, proposed dual-rail transmon mappings, two-cell interaction
+  projections, first-order multitone resonance audits, and a staged
+  three-mode SQUID-coupler circuit model. The v1.1.0 release adds pinned
+  Arithion exact structural audits and routes the SG2 low-spectrum calculation
+  through the shared sparse eigensolver for larger Hilbert spaces. These are
+  finite software and numerical-model results; no fabricated or measured
+  quantum device is claimed.
+keywords:
+  - Sierpinski gasket
+  - Sierpinski tetrahedron
+  - SU(2) gauge connection
+  - graph Hamiltonian
+  - quantum processing
+  - transmon architecture
+  - sparse eigensolver
+  - exact computation
+  - numerical research
+  - Arithion
