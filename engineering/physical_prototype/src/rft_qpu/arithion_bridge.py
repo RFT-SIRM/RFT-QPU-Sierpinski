@@ -127,7 +127,7 @@ def audit_exact_connection_with_arithion(graph: SGGraph) -> dict:
         raise ArithmeticError("exact X and Y transports unexpectedly commute")
 
     gauges = {
-        label: rotations[index % 3] for index, label in enumerate(labels)
+        label: rotations[("X", "Y", "Z")[index % 3]] for index, label in enumerate(labels)
     }
     first_face = graph.faces[0]
     path = tuple(labels[index] for index in first_face) + (labels[first_face[0]],)
