@@ -1,92 +1,90 @@
-# Technology comparison — architecture, noise and evidence
+# SG2 and SG3 — matched geometry, resource and control comparison
 
-**Purpose:** factual comparison for internal engineering and partner discussions. This is not a vendor ranking and does not claim that RFT-QPU-Sierpinski outperforms existing quantum processors.
+This document compares the two graph geometries implemented in RFT-QPU-Sierpinski. It is not a ranking of commercial quantum processors or physical hardware platforms. Both alternatives use the same proposed dual-rail superconducting-transmon embodiment and the same ideal SU(2) spinor Hamiltonian.
 
-## 1. What is being compared
+## 1. What is being compared?
 
-RFT-QPU-Sierpinski is a proposed logical architecture and graph Hamiltonian. Its first physical embodiment is itself based on superconducting transmons. It is therefore not a separate physical platform equivalent to a trapped-ion, neutral-atom or photonic processor.
+- **SG2:** a two-dimensional triangular Sierpiński gasket.
+- **SG3:** a three-dimensional tetrahedral Sierpiński gasket.
 
-The meaningful comparison is between:
-- conventional device-level qubit architectures and their calibration/error-management requirements;
-- the graph-structured SU(2) encoding proposed here;
-- the numerical evidence currently available in this repository.
+They are peer geometry alternatives. Refinement level m means the same recursion depth within each graph family, not the same graph size or the same device resource count.
 
-## 2. Platform-level context
+## 2. Matched-level numerical data
 
-| Platform family | Typical architecture strengths | Important error/noise channels to manage | Relation to this project |
-|---|---|---|---|
-| Superconducting transmons | Fast microwave/flux control; chip-scale integration; tunable interactions | Energy relaxation (T1), dephasing (T2), flux noise, leakage to higher levels, residual ZZ, spectator coupling, pump/crosstalk, readout error and calibration drift | Directly relevant: the first RFT embodiment uses transmon modes and tunable/parametric couplers |
-| Trapped ions | Long-lived internal states and flexible ion connectivity | Motional heating, mode crowding, laser intensity/phase noise, spontaneous emission, addressing crosstalk and gate-time accumulation | Alternative substrate; no ion embodiment is implemented in this repository |
-| Neutral atoms / Rydberg arrays | Large configurable arrays and geometry programmability | Atom loss, finite Rydberg lifetime, laser phase/intensity noise, position variation, blockade imperfections and state-preparation error | Alternative substrate; only listed as a possible conceptual embodiment |
-| Photonic systems | Optical networks and photonic routing; potentially low thermal load at the optical component | Photon loss, source/detector efficiency, indistinguishability, phase stability and multiplexing loss | Alternative substrate; no photonic model or prototype is included |
-| Classical CPU/GPU | Mature deterministic computation and scalable control/analysis infrastructure | Not quantum-coherence noise; limits include power, memory bandwidth and classical approximation error | Required control, simulation and compiler infrastructure; not a direct quantum-device competitor |
+| Level | SG2 sites | SG3 sites | SG2 modes | SG3 modes | SG2 gap / J | SG3 gap / J | SG2 local g_eff | SG3 local g_eff |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 10 | 12 | 20 | 1.393713 | 2.082550 | 0.177043 | 0.108721 |
+| 2 | 15 | 34 | 30 | 68 | 0.397335 | 0.521032 | 0.079709 | 0.036536 |
+| 3 | 42 | 130 | 84 | 260 | 0.088608 | 0.100473 | 0.034749 | 0.011666 |
+| 4 | 123 | 514 | 246 | 1,028 | 0.015864 | 0.016785 | 0.017990 | 0.004223 |
+| 5 | 366 | 2,050 | 732 | 4,100 | 0.002986 | 0.003028 | 0.015085 | 0.001909 |
 
-The error-channel list is platform context, not measured data for a named vendor or device generation.
+![Ideal spectral gaps for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_gap_comparison.svg)
 
-## 3. Evidence available for RFT-QPU-Sierpinski
+![Best local projected controls for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_local_control_comparison.svg)
 
-| Quantity | Current repository result | What it means | What it does not mean |
-|---|---:|---|---|
-| Level-1 leakage gap | 1.3937127 J | Ideal finite graph Hamiltonian separation from the next level | Measured chip gap or thermal protection |
-| Candidate doublet splitting | About 3.28 × 10⁻¹⁵ J | Floating-point near-degeneracy of the ideal graph model | Exact manufactured-device degeneracy |
-| Local projected-control scale | 0.1770433 at level 1, vertex 5 | Ideal projected-control coefficient | Calibrated physical Rabi rate or gate speed |
-| Stage 11B five-level process overlap | 0.999999979376 | Local-Z-fitted closed-system A–coupler–B projection at 480 steps/period | Measured gate fidelity or complete 12-transmon cell performance |
-| Stage 11B six-level process overlap | 0.999999967757 | Cross-level numerical spot check at the same selected point | Full retained-level convergence |
-| Maximum sampled logical leakage | 3.312 × 10⁻⁴ | Sampled leakage in the retuned three-mode closed-system pulse | Continuously bounded leakage or hardware leakage |
-| Maximum sampled coupler-excited population | 6.090 × 10⁻³ | Sampled population of the coupler mode in the three-mode model | Direct physical coupler measurement |
-| Graph-wide pump screen | 73 primary and 653 conditional warnings | Current first-order resonance-candidate screen | Measured error probability or full Floquet solution |
-| Two-cell interaction coefficient | 0.00783608327 χ | Static projected interaction coefficient | Executed two-logical-qubit gate |
+![Proposed data-mode resources for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_resource_scaling.svg)
 
-The local Stage 11B retune data are reported in the root README. Their raw fine-retune JSON/NPZ files are not tracked; see the Stage 11B local-retune note.
+The SG3/SG2 gap ratio decreases from 1.494 at level 1 to 1.014 at level 5. The SG3/SG2 best-local-control ratio decreases from 0.614 to 0.127. At level 5 SG3 requires 4,100 proposed modes, about 5.60 times the 732 modes of SG2, while the ideal gaps are nearly equal.
 
-## 4. Noise comparison: what is and is not covered
+The correct conclusion is a finite-model trade-off among spectral separation, projected local control and resource growth. The numbers do not establish that either geometry is universally superior.
 
-### Noise/error channels represented in the current RFT work
+## 3. Level-1 mappings
 
-- A finite graph Hamiltonian and a candidate low-energy subspace.
-- Ideal projected local/global control matrices.
-- A limited positive scalar edge-weight disorder study with the matching weighted-degree diagonal.
-- A local-z perturbation study that deliberately breaks the effective antiunitary symmetry.
-- Closed-system, coherent three-mode gate propagation.
-- Sampled leakage and coupler-excitation diagnostics.
-- A first-order pump/sideband resonance screen and conditional harmonic/intermodulation candidates.
+| Quantity | SG2 | SG3 |
+|---|---:|---:|
+| Cells | 3 triangles | 4 tetrahedra |
+| Sites | 6 | 10 |
+| Edges | 9 | 24 |
+| Selected transport axes | X, Y, Z | X, Y, Z, X |
+| Proposed data modes | 12 | 20 |
+| Non-zero effective exchange matrix elements | 22 | 54 |
+| Ideal leakage gap / J | 1.393713 | 2.082550 |
+| Best local projected-control scale | 0.177043 | 0.108721 |
 
-### Noise/error channels not yet represented by measured or validated device data
+The exchange-element count is the number of non-zero Hamiltonian matrix elements in the proposed mapping. It is not a count of packaged tunable couplers, control wires or foundry-ready physical components.
 
-- T1 energy relaxation and T2 dephasing.
-- Thermal bath population and driven thermal transitions.
-- Qubit/coupler frequency drift and flux noise.
-- Measured flux-line transfer functions, filtering, delay and pulse distortion.
-- Pump phase noise, amplitude noise and phase-reference drift.
-- Full channel-to-channel crosstalk and spectator response.
-- Fabrication distributions, layout-extracted parasitics and EM effects.
-- Readout assignment error, reset error and state-preparation error.
-- Correlated errors across simultaneous logical operations.
-- Open-system two-cell gate performance.
+## 4. Two-cell static interaction
 
-### Specific caution on the current thermal scale
+| Quantity | SG2 pair | SG3 pair |
+|---|---:|---:|
+| Modes per cell | 12 | 20 |
+| Modes in two cells | 24 | 40 |
+| Projected interaction coefficient / chi | 0.00783608327 | 0.00295507982 |
+| Canonical ideal ZZ phase-π/4 time at chi/(2pi) = 10 MHz | 1.595 μs | 4.230 μs |
+| Historical helper value, legacy only | 6.381 μs | 16.920 μs |
 
-At the illustrative J/(2π) = 10 MHz, the level-1 gap is about 13.94 MHz. The repository's 10 mK benchmark gives kBT/h ≈ 208.37 MHz and an equilibrium Boltzmann factor exp(−Δ/kBT) ≈ 0.935. This indicates that passive thermal suppression is not established at that illustrative scale. It is a model benchmark, not a measured population in a fabricated device.
+The canonical phase-π/4 time follows the definition recorded in the JSON result. The historical helper value is four times larger. Both values are static product-subspace projections at an assumed coupling scale, not pulse schedules or measured two-cell gates.
 
-## 5. Why the headline numbers cannot be ranked against vendor fidelities
+![Two-cell static projection comparison](engineering/physical_prototype/design/sg2_sg3_two_cell_comparison.svg)
 
-The Stage 11B process overlap is obtained from a closed-system numerical propagator, projection onto four chosen states and a local-Z fit. Commercial hardware results are normally obtained under physical calibration and measurement protocols that include state preparation, readout, leakage, drift and noise in device-dependent ways.
+## 5. Circuit and control constraints
 
-A valid comparison requires a common protocol, the same gate definition and a declared treatment of SPAM, leakage, coherent error, drift and uncertainty. Until then:
+| Constraint | SG2 | SG3 |
+|---|---|---|
+| Resonant complex links | Selected Z link unresolved | Selected Z and second X links unresolved |
+| First-order screen | 73 primary, 653 conditional warnings | 2,156 primary, 16,580 total warnings |
+| Exploratory frequency-frame search | Not cleared | 135 primary, 3,452 total; zero minimum primary margin |
+| Simultaneous schedule | Not cleared | Not cleared |
 
-- do not call the Stage 11B process overlap a physical gate fidelity;
-- do not compare it numerically with randomized benchmarking, cycle benchmarking or logical error rates;
-- do not claim superior coherence, lower noise or built-in error correction;
-- compare architecture and open engineering gates only.
+The warning counts are produced by different channel networks and should not be treated as normalized hardware-quality metrics. They identify resonance candidates, not transition probabilities or measured error rates.
 
-## 6. Engineering decision
+## 6. Evidence that is currently missing
 
-The best-supported next step is not a large-scale processor claim. It is a level-1 physical demonstrator programme that resolves the complex Z edge, clears the pump plan, replaces assumed circuit values with layout-extracted values, and measures the spectrum, projected controls, leakage, T1/T2, readout and calibration stability. A two-cell entangler follows only after the first tile is measured.
+Neither geometry has a fabricated or measured device in this repository. The following evidence is not yet available as qualified device data:
 
-## 7. Project references
+- layout-extracted capacitances, Josephson parameters and parasitics;
+- independent EM and circuit-QED review;
+- measured complex coupler amplitudes and phases;
+- measured T1/T2, thermal population and leakage;
+- measured flux-line transfer, pump phase noise, delay, distortion and channel crosstalk;
+- full open-system driven-tile simulations validated against measurements;
+- simultaneous two-cell gate process data, leakage and repeatability.
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Physical realization](engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md)
-- [Risk register](engineering/physical_prototype/docs/RISK_REGISTER.md)
-- [Validation plan](docs/VALIDATION_PLAN.md)
-- [Stage 11B local-retune note](engineering/physical_prototype/docs/STAGE11B_LOCAL_RETUNE_NOTE.md)
+The Stage 11B circuit study is a three-mode A–coupler–B closed-system calculation, not a full 12-mode SG2 or 20-mode SG3 tile model. Its projected process overlaps are not measured gate fidelities.
+
+## 7. Design decision
+
+The next credible milestone is a level-1 physical demonstrator, selected on the basis of realizable complex links, a cleared multitone schedule, calibration overhead and layout-extracted circuit constraints. Increasing graph refinement before these conditions are met would increase resource counts without proving a practical logical advantage.
+
+See [Architecture](docs/ARCHITECTURE.md), [Validation plan](docs/VALIDATION_PLAN.md), [Disclosure boundary](docs/DISCLOSURE_BOUNDARY.md) and the [Risk register](engineering/physical_prototype/docs/RISK_REGISTER.md).

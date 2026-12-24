@@ -1,226 +1,216 @@
 # RFT-QPU-Sierpinski
 
 [![CI](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/v/release/RFT-SIRM/RFT-QPU-Sierpinski)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/releases/latest)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312064.svg)](https://doi.org/10.5281/zenodo.25312064)
+[![Latest published release](https://img.shields.io/github/v/release/RFT-SIRM/RFT-QPU-Sierpinski)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/releases/latest)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312064.svg)](https://doi.org/10.5281/zenodo.25312064)
 [![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 
-> **Two peer geometry alternatives for one SU(2) quantum-processing concept: 2D SG2 and 3D SG3.**
+> **A non-Abelian spinor-network architecture on self-similar graphs, with a proposed superconducting-transmon realization.**
 
-**RFT-SIRM · Public numerical research record · Release v1.1.0 · 24 December 2026**
+![Research overview: triangular SG2 and tetrahedral SG3 geometries connected by a shared SU(2) model](docs/assets/research-overview.svg)
 
-This repository maintains both a two-dimensional Sierpiński gasket (SG2) and a three-dimensional Sierpiński tetrahedron (SG3). They are parallel geometric alternatives, not a replacement sequence. Each has its own graph, Hamiltonian, level-1 device mapping, calculations, figures, scaling data, two-cell projection and engineering blockers. Both share a two-component site degree of freedom, non-commuting SU(2) edge transports, a single-excitation graph Hamiltonian and a candidate two-dimensional low-energy logical subspace.
+**RFT-SIRM · Research and engineering record · 24 December 2026**
 
-**Navigate:** [2D SG2](#2d-alternative--sg2) · [3D SG3](#3d-alternative--sg3) · [Matched comparison](#matched-geometry-comparison)
+The two geometries studied here are **parallel alternatives**: SG2 is a two-dimensional triangular Sierpiński gasket; SG3 is a three-dimensional tetrahedral Sierpiński gasket. They share one matrix-valued graph-Hamiltonian framework, but have different connectivity, spectra, projected controls, resource growth and circuit constraints.
 
-## The alternatives at level 1
+The repository records mathematical structure, finite-graph numerical calculations, exact software audits, proposed device mappings and unresolved engineering questions. It does **not** report a fabricated or measured quantum processor.
 
-| Property | **2D — SG2** | **3D — SG3** |
+> **Publication state.** The latest published GitHub release is **v1.0.1**. The current source metadata is prepared for **1.1.0**, but a v1.1.0 Git tag and GitHub Release have not yet been published. The release badge above reports the actual published tag, not the source package metadata.
+
+## The research question
+
+Can a recursively structured graph carrying non-commuting SU(2) edge transports support a useful isolated two-state subspace, with independently addressable projected logical-control axes? And can that structure be represented by a physically realizable network of superconducting transmon modes?
+
+This question has three distinct layers:
+
+1. **Mathematics:** non-Abelian parallel transport on a finite self-similar graph, including ordered path products and face holonomy.
+2. **Numerics:** the spectrum, candidate low-energy doublet, leakage gap and projected controls as the graph is refined.
+3. **Engineering:** a circuit that realizes the required complex hopping amplitudes and phases, while retaining adequate control, thermal and noise margins.
+
+The three layers must not be conflated. A property of the ideal graph Hamiltonian is not automatically a property of a fabricated circuit.
+
+## The common model
+
+Each graph vertex carries a two-component internal state. An oriented edge a→b carries an SU(2) transport
+
+\[
+U_{ab} =
+\exp\!\left[
+-i\frac{\theta}{2}\,
+\boldsymbol n_{ab}\cdot\boldsymbol\sigma
+\right],
+\qquad
+\theta=\frac{\pi}{2},
+\qquad
+\boldsymbol n_{ab}\in\{\hat x,\hat y,\hat z\}.
+\]
+
+The finite-graph Hamiltonian is
+
+\[
+H = D\otimes I_2 -
+\sum_{(a,b)\in E}
+\left(
+|a\rangle\langle b|\otimes U_{ab}
++
+|b\rangle\langle a|\otimes U_{ab}^{\dagger}
+\right),
+\]
+
+where D is the graph degree matrix. Non-commuting Pauli-axis transports make path ordering relevant in the mathematical model: replacing the matrix-valued links by scalar hopping would discard that structure.
+
+For the ideal SU(2)-invariant Hamiltonian, the antiunitary operator
+
+\[
+T=(I_{\rm graph}\otimes i\sigma_y)K
+\]
+
+obeys \(THT^{-1}=H\) and \(T^2=-I\). The lowest two-dimensional Kramers subspace is the **candidate logical subspace in this model**. Local and global controls are projected into it and checked for logical rank and conditioning.
+
+This is an effective symmetry of the declared rotating-frame model. Detuning, phase error, non-SU(2) coupling, dissipation and driven-control imperfections can break it. It is not a claim of microscopic time-reversal protection or arbitrary-noise immunity in a device.
+
+See [Architecture](docs/ARCHITECTURE.md) for the full convention and derivation.
+
+![Shared architecture pipeline from geometry to SU(2) transport, candidate logical controls and a proposed transmon mapping](docs/assets/rft-architecture-flow.svg)
+
+## Two geometries, one comparison framework
+
+At level 1, the alternatives begin with:
+
+| Quantity | SG2 · triangular | SG3 · tetrahedral |
 |---|---:|---:|
-| Geometry | Triangle gasket | Tetrahedron gasket |
 | Elementary cells | 3 triangles | 4 tetrahedra |
 | Graph sites | 6 | 10 |
 | Graph edges | 9 | 24 |
-| Selected transports | X, Y, Z | X, Y, Z, X |
-| Dual-rail data modes | 12 | 20 |
-| Effective exchange elements | 22 | 54 |
-| Ideal gap / J | 1.3937126931 | 2.0825500821 |
-| Best local g_eff | 0.1770433085, vertex 5 | 0.1087212918, vertex 9 |
+| Selected transport axes | X, Y, Z | X, Y, Z, X |
+| Proposed dual-rail data modes | 12 | 20 |
+| Non-zero effective exchange matrix elements | 22 | 54 |
+| Ideal leakage gap / J | 1.393713 | 2.082550 |
+| Best local projected-control scale | 0.177043 | 0.108721 |
 
-“Effective exchange elements” are non-zero Hamiltonian matrix elements, not a packaged physical-coupler count. All displayed spectra and controls are ideal model outputs, not measurements.
+The exchange-element count is a count of non-zero Hamiltonian matrix elements in the proposed mapping. It is **not** a physical coupler-package count or a foundry-ready netlist.
 
-## 2D alternative — SG2
+### Matched-level numerical results
 
-The level-1 triangular gasket has six sites and nine edges. One selected face edge carries each of the X, Y and Z transports. Every site maps to a pair of transmon modes.
+The following table is taken from the checked-in SG2/SG3 spectral comparison data. The gap is dimensionless and normalized by J; g_eff is the best local projected-control scale.
 
-![SG2 level-1 transmon topology](docs/assets/level1-transmon-topology.svg)
+| Level | SG2 sites / modes | SG3 sites / modes | SG2 gap / J | SG3 gap / J | SG2 local g_eff | SG3 local g_eff |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 / 12 | 10 / 20 | 1.393713 | 2.082550 | 0.177043 | 0.108721 |
+| 2 | 15 / 30 | 34 / 68 | 0.397335 | 0.521032 | 0.079709 | 0.036536 |
+| 3 | 42 / 84 | 130 / 260 | 0.088608 | 0.100473 | 0.034749 | 0.011666 |
+| 4 | 123 / 246 | 514 / 1,028 | 0.015864 | 0.016785 | 0.017990 | 0.004223 |
+| 5 | 366 / 732 | 2,050 / 4,100 | 0.002986 | 0.003028 | 0.015085 | 0.001909 |
 
-| SG2 level | Sites | Edges | Modes | Gap/J | Best local g_eff |
+![Ideal leakage-gap comparison for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_gap_comparison.svg)
+
+![Best local projected-control comparison for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_local_control_comparison.svg)
+
+![Proposed transmon-mode growth for SG2 and SG3](engineering/physical_prototype/design/sg2_sg3_resource_scaling.svg)
+
+**Interpretation.** SG3 has the larger ideal gap at every matched level, but the advantage narrows from 1.494× at level 1 to 1.014× at level 5. By level 5 the two gaps are nearly equal, while SG3's best local g_eff is only 0.127 of SG2's. SG3 also requires 4,100 proposed data modes at level 5, compared with 732 for SG2. The data show a trade-off among spectral separation, local control and resource cost—not a universal winner.
+
+These are finite-graph model outputs. They are not measured device gaps, Rabi rates, coherence values or projected hardware performance.
+
+## What has been checked computationally
+
+### Graph, Hamiltonian and gauge structure
+
+The SG2 QPU graph construction is cross-checked against the dimension-two simplex construction through levels 0–5. Regression tests cover canonical vertex and edge ordering, face assignment, degree sequences, Hamiltonian Hermiticity, reverse-edge adjoints, time-reversal diagnostics, and dense/sparse result agreement.
+
+The optional exact audit uses **Arithion v0.2.1**, pinned at commit 57f6454d4caecd32f795beae703561c881d8bdf8. It checks finite SG2 graph structure, canonical indexing and the integer graph Laplacian. Its rational gauge test uses a separate Pythagorean point with cosine 3/5 and sine 4/5 to verify Gaussian-rational SU(2) membership, X/Y non-commutation and closed-face gauge covariance. The default θ=π/2 coefficient √2/2 is treated separately through a 30-digit rational interval enclosure; it is not incorrectly represented as an exact element of Q(i).
+
+### Shared dense/sparse solver
+
+SG2 spectral analysis now uses the same low-spectrum implementation as SG3. Dense Hermitian diagonalization is retained through Hilbert dimension 512; larger systems use the SciPy CSR/eigsh path. The graph definition, link assignments, Hamiltonian, edge orientation and proposed device mapping are unchanged.
+
+The before/after benchmark used one warm-up and the median of three runs on the same hosted Linux x86_64 runner:
+
+| SG2 level | Modes | Dense baseline | Shared path | Observed result | Hamiltonian storage |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 6 | 9 | 12 | 1.3937126931 | 0.1770433085 |
-| 2 | 15 | 27 | 30 | 0.3973349701 | 0.0797085507 |
-| 3 | 42 | 81 | 84 | 0.0886078756 | 0.0347493573 |
-| 4 | 123 | 243 | 246 | 0.0158635913 | 0.0179900178 |
-| 5 | 366 | 729 | 732 | 0.0029855110 | 0.0150851774 |
+| 4 | 246 | 0.022234 s | 0.030643 s | Shared path 1.378× slower | 968,256 → 968,256 bytes |
+| 5 | 732 | 0.187443 s | 0.093489 s | 2.005× faster | 8,573,184 → 88,852 bytes |
 
-The SG2 first-order nine-tone screen reports 73 primary and 653 total conditional warnings; simultaneous operation is not cleared. The complex Z-link implementation remains an engineering blocker.
+At level 5, matrix storage is 96.49× lower. The maximum absolute difference across the first eight eigenvalues is 5.31×10⁻¹⁵; the maximum low-eigenpair residual is 1.19×10⁻¹³, and the orthogonality error is 2.04×10⁻¹⁵. Level 4 remains on the dense branch and shows neither speedup nor storage reduction.
 
-- [SG2 architecture and common Hamiltonian](docs/ARCHITECTURE.md)
-- [SG2 physical realization](engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md)
-- [SG2 numerical result summary](engineering/physical_prototype/results/RESULT_SUMMARY.md)
+![Measured SG2 solver runtime and Hamiltonian storage benchmark](engineering/physical_prototype/design/sg2_solver_benchmark.svg)
 
-## 3D alternative — SG3
+This is a machine-specific software benchmark, not a quantum-hardware benchmark. The recorded environment was Linux x86_64, Python 3.11.18, NumPy 2.4.6 and SciPy 1.17.1. See the [benchmark artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066) and the [Arithion integration audit](engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md).
 
-The tetrahedral level-1 graph has ten sites, 24 edges and four cells. One selected edge per cell carries an SU(2) transport, with axes X, Y, Z, X. The dual-rail mapping has 20 data modes and 54 non-zero effective exchange elements.
+The post-merge software baseline also passed [GitHub Actions run 51480567616](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616). That run validates the code on commit 89c861b253d14ff37c990ee4a5591fb26b88d55f; the documentation refresh in this branch is subject to its own CI run.
 
-![SG3 level-1 tetrahedral topology](engineering/physical_prototype/design/sg3_level1_topology.svg)
+## Two-cell interaction: a static projection
 
-| SG3 level | Sites | Edges | Cells | Modes | Effective exchange elements |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 10 | 24 | 4 | 20 | 54 |
-| 2 | 34 | 96 | 16 | 68 | 214 |
-| 3 | 130 | 384 | 64 | 260 | 854 |
-| 4 | 514 | 1,536 | 256 | 1,028 | 3,414 |
-| 5 | 2,050 | 6,144 | 1,024 | 4,100 | 13,654 |
-
-| SG3 level | Gap/J | Best local g_eff | Anchor |
-|---:|---:|---:|---:|
-| 1 | 2.0825500821 | 0.1087212918 | 9 |
-| 2 | 0.5210315908 | 0.0365360342 | 24 |
-| 3 | 0.1004733900 | 0.0116657024 | 89 |
-| 4 | 0.0167850723 | 0.0042229050 | 346 |
-| 5 | 0.0030276185 | 0.0019091901 | 1,371 |
-
-![SG3 resource scaling](engineering/physical_prototype/design/sg3_resource_scaling.svg)
-
-In the degree-only frequency plan, the selected Z link and the second X link are resonant and require complex amplitudes. The first-order screen gives 2,156 primary and 16,580 total warnings. An exploratory frame search gives 135 primary and 3,452 total warnings, but the minimum primary margin remains zero. **No SG3 schedule is cleared.**
-
-- [SG3 detailed architecture](engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md)
-- [SG3 numerical results](engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md)
-- [SG3 spectrum, channel and collision data](engineering/physical_prototype/results/sg3/)
-- [SG3 technical disclosure addendum](engineering/physical_prototype/docs/SG3_QPU_PATENT_ADDENDUM.md)
-
-## Matched geometry comparison
-
-At every matched level, the ideal SG3 spectral gap is larger, but its best local projected-control scale is smaller. The gap advantage narrows from 1.49× at level 1 to 1.01× at level 5; the SG3/SG2 local-control ratio falls from 0.61 to 0.13. This is a trade-off, not a universal ranking.
-
-![SG2 and SG3 spectral gap comparison](engineering/physical_prototype/design/sg2_sg3_gap_comparison.svg)
-
-![SG2 and SG3 local projected-control comparison](engineering/physical_prototype/design/sg2_sg3_local_control_comparison.svg)
-
-| Level | SG2 gap/J | SG3 gap/J | SG2 g_eff | SG3 g_eff |
-|---:|---:|---:|---:|---:|
-| 1 | 1.3937126931 | 2.0825500821 | 0.1770433085 | 0.1087212918 |
-| 2 | 0.3973349701 | 0.5210315908 | 0.0797085507 | 0.0365360342 |
-| 3 | 0.0886078756 | 0.1004733900 | 0.0347493573 | 0.0116657024 |
-| 4 | 0.0158635913 | 0.0167850723 | 0.0179900178 | 0.0042229050 |
-| 5 | 0.0029855110 | 0.0030276185 | 0.0150851774 | 0.0019091901 |
-
-## Numerical implementation upgrade (PR #9)
-
-The 10 December [spectral-analysis update (PR #9)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/pull/9) improves how existing ideal-graph quantities are computed. It does **not** change the graph definitions, SU(2) link transports, Hamiltonian, circuit topology or assumed device parameters.
-
-### Kramers-aware local-control reduction
-
-For an orthonormal Kramers pair, let `Q_v` be its local 2×2 block at vertex `v`. When `Q_v† Q_v = w_v I₂`, the three singular values of the local projected-control map are equal to `w_v = ||Q_v||_F² / 2`.
-
-The previous implementation performed a full 3×3 SVD at every vertex when ranking local-control sites. The new `kramers_site_weights()` path checks the local Gram identity (relative tolerance `1e-10`), ranks vertices using the scalar weights, and performs the full 3×3 SVD only at the winning site. If the supplied basis does not satisfy the identity, the general per-vertex SVD fallback is retained.
-
-| Full 3×3 SVD evaluations per local-control scan | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
-|---|---:|---:|---:|---:|---:|
-| SG2 direct per-vertex baseline | 6 | 15 | 42 | 123 | 366 |
-| SG3 direct per-vertex baseline | 10 | 34 | 130 | 514 | 2,050 |
-| Kramers-valid path, either geometry | 1 | 1 | 1 | 1 | 1 |
-
-![Local-control SVD operation-count comparison](engineering/physical_prototype/design/kramers_svd_operation_count.svg)
-
-These are counts of full SVD decompositions, not elapsed-time speedups: the optimized path still evaluates small local Gram matrices at all vertices. The reduction applies when the Kramers identity check passes; otherwise the general fallback is used.
-
-### Sparse eigensolver routing for SG3
-
-The dense/sparse threshold in `lowest_spectrum()` changed from a Hamiltonian dimension of 2,048 to 512. This moves SG3 level 4 to the sparse Hermitian eigensolver; level 5 was already sparse.
-
-| SG3 level | Hilbert dimension | Before PR #9 | Current source |
-|---:|---:|---|---|
-| 1 | 20 | Dense | Dense |
-| 2 | 68 | Dense | Dense |
-| 3 | 260 | Dense | Dense |
-| 4 | 1,028 | Dense | Sparse `eigsh` |
-| 5 | 4,100 | Sparse `eigsh` | Sparse `eigsh` |
-
-The level-4 regression test checks the reference gap `0.016785072334502993 J`, an eigenpair residual below `1e-10`, and eigenvector orthogonality error below `1e-10`. The Kramers tests compare the reduced weights with direct SVD for SG2 level 1 and SG3 level 2, and verify that a generic non-Kramers basis takes the fallback path.
-
-The checked-in `sg3_spectral_results.json` retains the solver provenance of its original run (dense levels 1–4, sparse level 5). That archive was not regenerated by PR #9. The current source routing is shown in the table above; the new sparse level-4 path is validated separately by the regression test.
-
-### Impact on the hardware record
-
-**No new hardware result was produced by PR #9.** The update changes numerical algorithms, not the proposed device.
-
-Unchanged items include the SG2 and SG3 graph topologies; selected X/Y/Z transports; the SG3 level-1 mapping (10 graph sites, 24 graph edges, 20 data modes and 54 non-zero effective exchange matrix elements); the assumed frequency plans and resonance warnings; the two-cell static projections; and the Stage 11B three-mode circuit results.
-
-The stored spectral JSON, channel exports, numerical result tables and existing hardware/resource figures were not changed by PR #9. The gap and `g_eff` values in the tables above therefore remain the published ideal-model baseline, not new measurements or revised device results. In particular, the SG3 resonant complex Z and X links remain unresolved, the multi-tone schedule is not cleared, and no chip has been fabricated or measured.
-
-A diagnostic [benchmark script](engineering/physical_prototype/scripts/benchmark_sg3_spectral_compression.py) is included to compare dense/sparse spectral calculations and direct/Kramers-reduced control scans. Its timing output is not currently archived as a reproducible result, so this README makes no wall-clock speedup claim.
-
-## Arithion exact audits and shared SG2 sparse solver (PR #10)
-
-The SG2 spectral-analysis path now reuses the shared SG2/SG3 solver. The graph builder, canonical vertex and face ordering, selected edge transports, Hamiltonian, reverse-edge adjoint, and physical mapping remain unchanged. Dense diagonalization is retained through Hilbert dimension 512; larger systems use the existing SciPy CSR/eigsh path with Kramers-pair reconstruction.
-
-The integration pins **Arithion v0.2.1** at commit `57f6454d4caecd32f795beae703561c881d8bdf8` for independent exact finite-structure audits:
-
-- SG2 graph order, degree sequence, canonical edge map, and integer graph Laplacian;
-- exact Gaussian-rational SU(2) membership, X/Y non-commutation, face holonomy and endpoint gauge covariance at a separate rational Pythagorean angle;
-- a 30-digit rational interval enclosure for the default `sqrt(2)/2` coefficient at `theta = pi/2`. This coefficient is not falsely represented as an element of `Q(i)`.
-
-### Reproducible SG2 before/after benchmark
-
-GitHub Actions run [51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972) measured the dense baseline and the shared analysis path on the same Linux x86_64 runner. Each entry is the median of three runs after one warm-up.
-
-| SG2 level | Modes | Dense baseline | Shared path | Observed ratio | Matrix storage |
-|---:|---:|---:|---:|---:|---:|
-| 4 | 246 | 0.022234 s | 0.030643 s | 0.726x | 968,256 → 968,256 bytes |
-| 5 | 732 | 0.187443 s | 0.093489 s | **2.005x faster** | 8,573,184 → 88,852 bytes |
-
-The level-4 system stays below the sparse-solver crossover; the extra compatibility checks and diagnostics make that run slower, with no matrix-storage reduction. The level-5 system uses CSR/eigsh: matrix storage is reduced by **96.49x**, while the maximum absolute difference across the first eight eigenvalues is **5.31 × 10⁻¹⁵**. The maximum low-eigenpair residual is **1.20 × 10⁻¹³**, and the orthogonality error is **2.05 × 10⁻¹⁵**.
-
-The same workflow audited an SG2 level-4 graph with 123 vertices, 243 edges and 81 faces. Its exact Laplacian is symmetric, annihilates constants and has trace 486. The exact gauge audit checked all 243 connection edges, including 81 active face links. These are software/model checks and hosted-runner timings, not quantum-hardware performance measurements.
-
-- [Full integration audit and mathematical boundaries](engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md)
-- [Benchmark JSON and SVG artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066)
-
-## Two-cell alternatives
-
-At χ/(2π) = 10 MHz, the canonical ZZ controlled-phase time for phase π/4 is:
+The stored product logical-doublet projection gives:
 
 | Quantity | SG2 pair | SG3 pair |
 |---|---:|---:|
-| Data modes | 24 | 40 |
-| Projected coefficient / χ | 0.00783608327 | 0.00295507982 |
-| Canonical ideal π/4 time | 1.59518468 μs | 4.23000418 μs |
-| Historical helper value (legacy only) | 6.38073873 μs | 16.92001672 μs |
+| Data modes in two level-1 cells | 24 | 40 |
+| Projected interaction coefficient / chi | 0.00783608327 | 0.00295507982 |
+| Canonical ideal ZZ phase-π/4 time at chi/(2pi) = 10 MHz | 1.595 μs | 4.230 μs |
+| Historical helper value, retained for comparison | 6.381 μs | 16.920 μs |
 
-The legacy helper expression is four times the canonical π/4 time. Both values are retained for auditability. These are static ideal projections, not pulsed or measured entangling gates. See [full SG2/SG3 two-cell data](engineering/physical_prototype/results/sg3/sg2_sg3_two_cell_comparison.json).
+The canonical time follows the phase-π/4 definition recorded in the JSON result. The historical helper expression is four times larger; it is retained only as an audit comparison. Neither time is a calibrated pulse duration or a measured entangling gate.
 
-## Shared model, separate circuit gates
+![SG2 and SG3 static two-cell logical-subspace projection](engineering/physical_prototype/design/sg2_sg3_two_cell_comparison.svg)
 
-Both geometries use the same graph Hamiltonian:
+Full matrices, coefficients, chi sweep and definitions are in [the two-cell comparison data](engineering/physical_prototype/results/sg3/sg2_sg3_two_cell_comparison.json).
 
-> H = D ⊗ I₂ − ∑₍ₐ,ᵦ₎∈E ( |a⟩⟨b| ⊗ Uₐᵦ + |b⟩⟨a| ⊗ Uₐᵦ† )
+## Engineering status: model verification is not device qualification
 
-The QPU source stores link matrices in canonical sorted-vertex-index orientation; the reverse Hamiltonian block uses the adjoint. That convention is also used by SG3 and must not be confused with cell-oriented conventions elsewhere.
+The proposed physical embodiment is a dual-rail superconducting-transmon network. Each graph site maps to a pair of data modes in the single-excitation model. This is a proposed encoding and coefficient map, not a packaged or fabricated device.
 
-Stage 11B is an A–coupler–B three-mode re-quantized gate model. It is a link-level circuit study, not a complete 12-mode SG2 tile or 20-mode SG3 tile simulation.
+| Workstream | Current evidence | Open requirement |
+|---|---|---|
+| SG2 level-1 mapping | 6 graph sites, 9 edges, 12 modes, 22 effective exchange elements | Resolve a physically implementable complex Z link |
+| SG3 level-1 mapping | 10 graph sites, 24 edges, 20 modes, 54 effective exchange elements | Resolve resonant complex Z and X links |
+| SG2 drive plan | 73 primary and 653 conditional first-order warnings | Clear the nine-tone plan using circuit-aware multitone analysis |
+| SG3 drive plan | 2,156 primary and 16,580 total warnings; exploratory frame search gives 135 / 3,452 but zero minimum primary margin | No schedule is cleared |
+| Stage 11B circuit study | Three-mode A–coupler–B closed-system model; initial baseline archived | Not a complete 12- or 20-mode tile model; local-retune raw files are incomplete |
+| Physical hardware | No fabricated or measured device in this repository | Layout extraction, EM review, open-system modelling, readout, T1/T2 and experimental validation |
 
-- **SG2:** resolve the complex Z link, clear the nine-tone schedule and validate the complete 12-mode tile.
-- **SG3:** engineer both resonant complex Z and X links, redesign the 54-element allocation and validate the complete 20-mode tile.
-- **Both:** add full multitone Floquet, open-system, thermal, flux-line, phase-noise, crosstalk, readout and calibration validation.
-- **Two-cell:** validate a 24-mode SG2 pair and a 40-mode SG3 pair separately.
+The SG2 and SG3 warning counts come from different channel networks; they are not normalized measures of device quality. A successful solver benchmark or a passing CI workflow does not resolve the circuit blockers.
 
-No chip has been fabricated or measured. No measured gate fidelity, tape-out readiness or fault-tolerance result is claimed.
+![Validation gates from software model to measured hardware](docs/assets/validation-roadmap.svg)
 
-## How to cite
+The next credible milestone is a level-1 one-cell demonstrator with a realizable complex-link network, a cleared drive plan, layout-extracted circuit parameters and an independent EM/circuit-QED review. A two-cell experiment follows only after single-cell characterization.
 
-Please cite the archived software record as:
+See the [validation plan](docs/VALIDATION_PLAN.md), [evidence boundary](docs/DISCLOSURE_BOUNDARY.md), [engineering risk register](engineering/physical_prototype/docs/RISK_REGISTER.md) and [strategic collaboration brief](INVESTOR_BRIEF.md).
 
-> Zaprudnov, E. (2026). *RFT-QPU-Sierpinski* (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25312064
+## Reproduce the software checks and figures
 
-The DOI above identifies the repository's Zenodo record. Use the version-specific DOI displayed by Zenodo when citing a particular archived release.
+From the repository root:
 
-## Repository map
+    python -m pip install -e 'engineering/physical_prototype[test,engine-audit]'
+    python -m pytest -q tests engineering/physical_prototype/tests
+    python engineering/physical_prototype/scripts/render_research_figures.py
 
-| Resource | Contents |
+The figure renderer reads the checked-in SG2/SG3 spectral comparison JSON, the two-cell projection JSON, the graph builders and the archived benchmark snapshot. It regenerates the comparative SVG charts; it does not rerun the benchmark or change the physical model.
+
+The Actions workflow runs the renderer as a regression step in addition to the test suite, the level-1 device calculation, the two-cell projection, the graph-wide Floquet audit and the SG2 before/after benchmark.
+
+## Repository guide
+
+| Document | What it answers |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Shared model and two geometries |
-| [COMPARISON.md](COMPARISON.md) | Geometry trade-offs and evidence discipline |
-| [SG2 physical realization](engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md) | 2D circuit mapping |
-| [SG3 architecture](engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md) | 3D graph and engineering gates |
-| [SG3 results](engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md) | SG3 levels 1–5 and two-cell results |
-| [Spectral-compression benchmark](engineering/physical_prototype/scripts/benchmark_sg3_spectral_compression.py) | Dense/sparse spectrum and direct/Kramers-reduced control timings |
-| [Engineering package](engineering/physical_prototype/README.md) | Reproduction and stage map |
-| [PATENT_SPEC.md](PATENT_SPEC.md) | Public technical disclosure |
-| [PATENTS.md](PATENTS.md) | Supplemental patent grant and status |
+| [Architecture](docs/ARCHITECTURE.md) | Mathematical model, edge orientation and the two geometries |
+| [Geometry comparison](COMPARISON.md) | Matched-level trade-offs and evidence boundaries |
+| [SG2 physical realization](engineering/physical_prototype/docs/PHYSICAL_REALIZATION.md) | Proposed triangular-graph transmon mapping |
+| [SG3 architecture](engineering/physical_prototype/docs/SG3_QPU_ARCHITECTURE.md) | Tetrahedral graph and proposed device mapping |
+| [SG3 numerical results](engineering/physical_prototype/results/sg3/SG3_QPU_RESULTS.md) | Levels 1–5, projected controls and two-cell results |
+| [Arithion integration audit](engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md) | Exact graph/gauge checks and sparse-solver benchmark |
+| [Validation plan](docs/VALIDATION_PLAN.md) | Acceptance gates from software to experiments |
+| [Evidence boundary](docs/DISCLOSURE_BOUNDARY.md) | What is established, numerical, proposed or not demonstrated |
+| [Risk register](engineering/physical_prototype/docs/RISK_REGISTER.md) | Open circuit, noise, resource and reproducibility risks |
+| [Engineering package](engineering/physical_prototype/README.md) | Installation, outputs, scripts and stage map |
 
-Project author attribution: **Evgeny Zaprudnov**. Source materials are offered under BUSL-1.1 with the supplemental patent grant in [PATENTS.md](PATENTS.md). Production use requires a separate written commercial agreement under the repository licence terms.
+## Citation, licence and release status
 
-**Status:** SG2 and SG3 are parallel ideal numerical models and proposed transmon mappings. Neither has been fabricated or measured.
+The repository metadata points to the Zenodo project record DOI 10.5281/zenodo.25312064. Use the DOI displayed by Zenodo for the exact archived version you cite; the DOI badge alone should not be interpreted as proof that the next Git tag has already been archived.
+
+The current source metadata is prepared for version 1.1.0; the latest published GitHub release remains v1.0.1 until the next tag and release are created. The Zenodo record and release archive should be checked together before publication.
+
+Project author attribution: **Evgeny Zaprudnov · RFT-SIRM**. The source is offered under BUSL-1.1 with the supplemental patent grant described in [PATENTS.md](PATENTS.md). Production use requires the separate written commercial agreement described by the licence.
+
+**Evidence statement:** this repository records finite-graph mathematics, exact finite-structure audits, numerical simulations, projected-control calculations, proposed circuit mappings and engineering validation work. It does not report a fabricated or measured quantum device, measured gate fidelity, fabrication readiness, fault tolerance or quantum advantage.
