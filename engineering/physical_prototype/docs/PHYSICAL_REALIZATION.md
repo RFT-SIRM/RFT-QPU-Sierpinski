@@ -10,9 +10,13 @@ For an undirected edge `(a,b)` with `a < b`, the Hamiltonian is
 
 `H/J = D tensor I_2 - sum_(a,b in E) ( |a><b| tensor U_ab + |b><a| tensor U_ab^dagger )`,
 
-where `D` is the graph degree matrix and `U_ab` is either the identity or one of
+where `D` is the graph degree matrix. Each edge transport is either the identity, \(U_{ab}=I_2\), or, on a designated face edge,
 
-`U_ab = exp(-i theta sigma_axis / 2)`, `axis in {x,y,z}`.
+\[
+U_{ab}=\exp\!\left[-i\frac{\theta}{2}\,\boldsymbol n_{ab}\cdot\boldsymbol\sigma\right],
+\qquad \theta=\frac{\pi}{2},
+\qquad \boldsymbol n_{ab}\in\{\hat{\boldsymbol x},\hat{\boldsymbol y},\hat{\boldsymbol z}\}.
+\]
 
 The canonical face recursion and edge orientation are taken from the existing `Evgeny-Theorem` reference implementation. One designated edge per elementary face receives a transport; its Pauli axis cycles by face index `0,1,2,0,1,2,...`. This convention is not interchangeable with another triangular-lattice graph or a reordering of faces.
 
