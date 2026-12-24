@@ -11,6 +11,9 @@ dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
+engine-audit = [
+    "arithion-core @ git+https://github.com/RFT-SIRM/ARITHION.git@57f6454d4caecd32f795beae703561c881d8bdf8",
+]
 
 [project.scripts]
 rft-qpu-analyze = "rft_qpu.cli:main"

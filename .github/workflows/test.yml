@@ -25,7 +25,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Install physical prototype
-        run: python -m pip install -e 'engineering/physical_prototype[test]'
+        run: python -m pip install -e 'engineering/physical_prototype[test,engine-audit]'
 
       - name: Run repository and prototype tests
         run: python -m pytest -q tests engineering/physical_prototype/tests
@@ -51,3 +51,20 @@ jobs:
           PYTHONPATH=src python scripts/run_floquet_audit.py \
             --hardware-dir "$RUNNER_TEMP/hardware" \
             --output "$RUNNER_TEMP/floquet_collision_audit.json"
+
+      - name: Benchmark SG2 Arithion integration before and after
+        working-directory: engineering/physical_prototype
+        run: |
+          python scripts/benchmark_arithion_qpu_integration.py \
+            --levels 4 5 \
+            --repeats 3 \
+            --output "$RUNNER_TEMP/arithion_qpu_integration_benchmark.json"
+
+      - name: Upload Arithion integration benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: arithion-qpu-integration-benchmark
+          path: |
+            ${{ runner.temp }}/arithion_qpu_integration_benchmark.json
+            ${{ runner.temp }}/arithion_qpu_integration_benchmark.svg
+          if-no-files-found: error

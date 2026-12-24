@@ -43,6 +43,12 @@ The later selected local operating point and its SHA-256 fingerprints are descri
 
 The A–coupler–B model is a three-mode gate subsystem. It is not the full 12-mode level-1 graph Hamiltonian.
 
+## Arithion exact audit and shared SG2 sparse solver
+
+The SG2 low-spectrum analysis now uses the shared SG2/SG3 solver: dense Hermitian diagonalization through dimension 512 and sparse CSR/eigsh above that threshold. The pinned Arithion v0.2.1 audit checks the finite SG2 graph order, integer Laplacian, exact rational SU(2) connection structure, and an interval enclosure for the default pi/2 link coefficient. The benchmark records before/after numerical equivalence, residuals, timing, and storage. See [the integration audit](docs/ARITHION_INTEGRATION_AUDIT.md).
+
+This is a software/numerical-model improvement. Arithion is not used as the sparse eigensolver, and no hardware performance or measured-gate claim follows.
+
 ## Current physical blockers
 
 1. The resonant complex Z link requires complex diagonal hopping amplitudes; one real static coupler does not implement them.
