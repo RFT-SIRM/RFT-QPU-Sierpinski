@@ -1,8 +1,14 @@
 # RFT-QPU-Sierpinski
 
+[![CI](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/RFT-SIRM/RFT-QPU-Sierpinski)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/releases/latest)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312064.svg)](https://doi.org/10.5281/zenodo.25312064)
+[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+
 > **Two peer geometry alternatives for one SU(2) quantum-processing concept: 2D SG2 and 3D SG3.**
 
-**RFT-SIRM · Public numerical research record · Updated 11 December 2026**
+**RFT-SIRM · Public numerical research record · Release v1.1.0 · 24 December 2026**
 
 This repository maintains both a two-dimensional Sierpiński gasket (SG2) and a three-dimensional Sierpiński tetrahedron (SG3). They are parallel geometric alternatives, not a replacement sequence. Each has its own graph, Hamiltonian, level-1 device mapping, calculations, figures, scaling data, two-cell projection and engineering blockers. Both share a two-component site degree of freedom, non-commuting SU(2) edge transports, a single-excitation graph Hamiltonian and a candidate two-dimensional low-energy logical subspace.
 
@@ -137,6 +143,32 @@ The stored spectral JSON, channel exports, numerical result tables and existing 
 
 A diagnostic [benchmark script](engineering/physical_prototype/scripts/benchmark_sg3_spectral_compression.py) is included to compare dense/sparse spectral calculations and direct/Kramers-reduced control scans. Its timing output is not currently archived as a reproducible result, so this README makes no wall-clock speedup claim.
 
+## Arithion exact audits and shared SG2 sparse solver (PR #10)
+
+The SG2 spectral-analysis path now reuses the shared SG2/SG3 solver. The graph builder, canonical vertex and face ordering, selected edge transports, Hamiltonian, reverse-edge adjoint, and physical mapping remain unchanged. Dense diagonalization is retained through Hilbert dimension 512; larger systems use the existing SciPy CSR/eigsh path with Kramers-pair reconstruction.
+
+The integration pins **Arithion v0.2.1** at commit `57f6454d4caecd32f795beae703561c881d8bdf8` for independent exact finite-structure audits:
+
+- SG2 graph order, degree sequence, canonical edge map, and integer graph Laplacian;
+- exact Gaussian-rational SU(2) membership, X/Y non-commutation, face holonomy and endpoint gauge covariance at a separate rational Pythagorean angle;
+- a 30-digit rational interval enclosure for the default `sqrt(2)/2` coefficient at `theta = pi/2`. This coefficient is not falsely represented as an element of `Q(i)`.
+
+### Reproducible SG2 before/after benchmark
+
+GitHub Actions run [51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972) measured the dense baseline and the shared analysis path on the same Linux x86_64 runner. Each entry is the median of three runs after one warm-up.
+
+| SG2 level | Modes | Dense baseline | Shared path | Observed ratio | Matrix storage |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 246 | 0.022234 s | 0.030643 s | 0.726x | 968,256 → 968,256 bytes |
+| 5 | 732 | 0.187443 s | 0.093489 s | **2.005x faster** | 8,573,184 → 88,852 bytes |
+
+The level-4 system stays below the sparse-solver crossover; the extra compatibility checks and diagnostics make that run slower, with no matrix-storage reduction. The level-5 system uses CSR/eigsh: matrix storage is reduced by **96.49x**, while the maximum absolute difference across the first eight eigenvalues is **5.31 × 10⁻¹⁵**. The maximum low-eigenpair residual is **1.20 × 10⁻¹³**, and the orthogonality error is **2.05 × 10⁻¹⁵**.
+
+The same workflow audited an SG2 level-4 graph with 123 vertices, 243 edges and 81 faces. Its exact Laplacian is symmetric, annihilates constants and has trace 486. The exact gauge audit checked all 243 connection edges, including 81 active face links. These are software/model checks and hosted-runner timings, not quantum-hardware performance measurements.
+
+- [Full integration audit and mathematical boundaries](engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md)
+- [Benchmark JSON and SVG artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066)
+
 ## Two-cell alternatives
 
 At χ/(2π) = 10 MHz, the canonical ZZ controlled-phase time for phase π/4 is:
@@ -166,6 +198,14 @@ Stage 11B is an A–coupler–B three-mode re-quantized gate model. It is a link
 - **Two-cell:** validate a 24-mode SG2 pair and a 40-mode SG3 pair separately.
 
 No chip has been fabricated or measured. No measured gate fidelity, tape-out readiness or fault-tolerance result is claimed.
+
+## How to cite
+
+Please cite the archived software record as:
+
+> Zaprudnov, E. (2026). *RFT-QPU-Sierpinski* (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25312064
+
+The DOI above identifies the repository's Zenodo record. Use the version-specific DOI displayed by Zenodo when citing a particular archived release.
 
 ## Repository map
 

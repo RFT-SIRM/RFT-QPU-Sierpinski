@@ -1,10 +1,14 @@
-# Engineering model pre-release candidate v0.4-rc1 — public research baseline
+# Historical engineering model pre-release candidate v0.4-rc1 — superseded
 
-**Review update:** 12 November 2026  
+**Historical review date:** 12 November 2026  
 **Original pre-release base commit:** d9b374c1dbd7e24050a33b13acf21f57858ff775  
 **Public-release documentation baseline:** db606c428183aab0b637ce449d08b604d260e0e4
 
-## Release intent
+## Historical status
+
+This document records the v0.4-rc1 checkpoint as it stood on 12 November 2026. The repository's subsequent software release is v1.1.0 (24 December 2026), which adds exact Arithion structural audits and the shared sparse SG2 spectral path. The v1.1.0 software release does not close the physical-engineering gates listed below and is not a fabrication or experimental hardware release.
+
+## Original release intent
 
 This document records a public research and numerical-model checkpoint. It is not a fabrication release, foundry package, tape-out authorization, or experimental hardware claim.
 

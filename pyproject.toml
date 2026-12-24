@@ -3,9 +3,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-version = "0.1.0"
+version = "1.1.0"
 name = "rft-qpu-sierpinski"
-description = "Research simulator core for a gauge-covariant fractal SU(2) quantum-processing architecture"
+description = "Research simulator core for gauge-covariant Sierpinski SU(2) quantum-processing architectures"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
 

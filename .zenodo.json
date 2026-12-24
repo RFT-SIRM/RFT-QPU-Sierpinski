@@ -1,0 +1,52 @@
+{
+  "creators": [
+    {
+      "name": "Zaprudnov, Evgeny",
+      "affiliation": "RFT-SIRM"
+    }
+  ],
+  "title": "RFT-QPU-Sierpinski: Gauge-Covariant Sierpinski SU(2) Quantum-Processing Models",
+  "version": "1.1.0",
+  "access_right": "open",
+  "license": "BUSL-1.1",
+  "upload_type": "software",
+  "language": "eng",
+  "keywords": [
+    "Sierpinski gasket",
+    "Sierpinski tetrahedron",
+    "SU(2) gauge connection",
+    "graph Hamiltonian",
+    "quantum processing",
+    "transmon architecture",
+    "sparse eigensolver",
+    "exact computation",
+    "numerical research",
+    "Arithion"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/tree/v1.1.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25311407",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25311777",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25544014",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}
