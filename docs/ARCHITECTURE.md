@@ -15,43 +15,61 @@ The proposed physical embodiment is a dual-rail superconducting-transmon network
 
 ## 2. Common mathematical substrate
 
-Let G=(V,E) be a finite graph. Each site carries a two-component internal state. For an oriented edge a→b, let
+Let $G=(V,E)$ be a finite graph. Each vertex $a$ carries a two-component state $\psi_a\in\mathbb C^2$. For an oriented edge $a\to b$, the model assigns an SU(2) transport matrix:
 
-\[
-U_{ab}=
-\exp\!\left[-i\frac{\theta}{2}
-\boldsymbol n_{ab}\cdot\boldsymbol\sigma\right],
+```math
+U_{ab}
+= \exp\!\left(
+    -\,i\,\frac{\theta}{2}\,
+    \boldsymbol n_{ab}\cdot\boldsymbol\sigma
+  \right),
 \qquad
 \theta=\frac{\pi}{2},
 \qquad
-\boldsymbol n_{ab}\in\{\hat x,\hat y,\hat z\}.
-\]
+\boldsymbol n_{ab}\in
+\left\{
+  \hat{\boldsymbol x},
+  \hat{\boldsymbol y},
+  \hat{\boldsymbol z}
+\right\}.
+```
+
+The vector $\boldsymbol n_{ab}$ selects the Pauli rotation axis. Reversing the orientation takes the adjoint, $U_{ba}=U_{ab}^{\dagger}$.
 
 The graph Hamiltonian is
 
-\[
-H=D\otimes I_2-
-\sum_{(a,b)\in E}
-\left(
-|a\rangle\langle b|\otimes U_{ab}
-+
-|b\rangle\langle a|\otimes U_{ab}^{\dagger}
-\right),
-\]
+```math
+\begin{aligned}
+H &= D\otimes I_2\\
+&\quad-\sum_{(a,b)\in E}
+\Bigl(
+  |a\rangle\langle b|\otimes U_{ab}\\
+&\qquad\qquad+
+  |b\rangle\langle a|\otimes U_{ab}^{\dagger}
+\Bigr).
+\end{aligned}
+```
 
-where D is the graph degree matrix. The edge matrices are non-commuting for distinct Pauli axes, so ordered path products and face holonomy are part of the model.
+Here $D$ is the graph degree matrix and $I_2$ is the identity on the internal state. The displayed expression is the unit-edge-weight case. The implementation also accepts positive real edge weights; in that case each edge term is multiplied by its weight and $D$ is replaced by the corresponding weighted-degree matrix. The reverse hopping block is the adjoint of the forward block, so the Hamiltonian is Hermitian.
 
-The QPU source stores each link in canonical sorted-vertex orientation (min(a,b),max(a,b)). The reverse Hamiltonian block is the adjoint. This convention is tested and must not be silently replaced by a cell-oriented edge ordering from a different graph implementation.
+The edge matrices do not commute when their Pauli axes differ. Ordered path products and face holonomy are therefore part of the model, not decorative notation.
+
+The QPU source stores each link in canonical sorted-vertex orientation $(\min(a,b),\max(a,b))$. The reverse Hamiltonian block is the adjoint. This convention is tested and must not be silently replaced by a cell-oriented edge ordering from a different graph implementation.
 
 ## 3. Ideal low-energy subspace
 
-For the ideal SU(2)-invariant Hamiltonian, the antiunitary operator
+For the ideal SU(2)-invariant Hamiltonian, the spin-1/2 antiunitary time-reversal operator is
 
-\[
-T=(I_{\rm graph}\otimes i\sigma_y)K
-\]
+```math
+\begin{aligned}
+T &= (I_{\mathrm{graph}}\otimes i\sigma_y)K,\\
+THT^{-1} &= H,
+\qquad
+T^2=-I.
+\end{aligned}
+```
 
-obeys \(THT^{-1}=H\) and \(T^2=-I\). The lowest two-dimensional Kramers subspace is the candidate logical space. Local and global observables are projected into that subspace; the resulting 2×2 operators are checked for logical rank and conditioning.
+Here $K$ denotes complex conjugation. Since $T$ is antiunitary, commutes with $H$, and satisfies $T^2=-I$, the ideal spectrum is organized into Kramers pairs. The lowest two-dimensional pair is the **candidate logical space**. Local and global observables are projected into that space; the resulting $2\times2$ operators are checked for logical rank and conditioning.
 
 This is an exact symmetry of the stated ideal rotating-frame model. It is not a statement that the full driven circuit has microscopic time-reversal invariance. Detuning, phase errors, non-SU(2) coupling, dissipation and control imperfections may break the symmetry.
 

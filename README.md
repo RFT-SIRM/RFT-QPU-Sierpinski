@@ -32,43 +32,67 @@ The three layers must not be conflated. A property of the ideal graph Hamiltonia
 
 ## The common model
 
-Each graph vertex carries a two-component internal state. An oriented edge a→b carries an SU(2) transport
+Each graph vertex carries a two-component internal state, called a **spinor**. A directed edge $a\to b$ does more than connect two sites: it rotates that internal state by an SU(2) matrix.
 
-\[
-U_{ab} =
-\exp\!\left[
--i\frac{\theta}{2}\,
-\boldsymbol n_{ab}\cdot\boldsymbol\sigma
-\right],
+### 1. What happens along an edge?
+
+The edge transport is
+
+```math
+U_{ab}
+= \exp\!\left(
+    -\,i\,\frac{\theta}{2}\,
+    \boldsymbol n_{ab}\cdot\boldsymbol\sigma
+  \right),
 \qquad
 \theta=\frac{\pi}{2},
 \qquad
-\boldsymbol n_{ab}\in\{\hat x,\hat y,\hat z\}.
-\]
+\boldsymbol n_{ab}\in
+\left\{
+  \hat{\boldsymbol x},
+  \hat{\boldsymbol y},
+  \hat{\boldsymbol z}
+\right\}.
+```
 
-The finite-graph Hamiltonian is
+The unit vector $\boldsymbol n_{ab}$ selects the rotation axis: $x$, $y$, or $z$. The baseline rotation angle is $\pi/2$. Reversing the edge reverses the transport by taking its adjoint: $U_{ba}=U_{ab}^{\dagger}$.
 
-\[
-H = D\otimes I_2 -
-\sum_{(a,b)\in E}
-\left(
-|a\rangle\langle b|\otimes U_{ab}
-+
-|b\rangle\langle a|\otimes U_{ab}^{\dagger}
-\right),
-\]
+### 2. How do the links form the Hamiltonian?
 
-where D is the graph degree matrix. Non-commuting Pauli-axis transports make path ordering relevant in the mathematical model: replacing the matrix-valued links by scalar hopping would discard that structure.
+The graph Hamiltonian collects the contribution from every edge:
 
-For the ideal SU(2)-invariant Hamiltonian, the antiunitary operator
+```math
+\begin{aligned}
+H &= D\otimes I_2\\
+&\quad-\sum_{(a,b)\in E}
+\Bigl(
+  |a\rangle\langle b|\otimes U_{ab}\\
+&\qquad\qquad+
+  |b\rangle\langle a|\otimes U_{ab}^{\dagger}
+\Bigr).
+\end{aligned}
+```
 
-\[
-T=(I_{\rm graph}\otimes i\sigma_y)K
-\]
+Here $D$ is the diagonal matrix of graph degrees, and $I_2$ is the identity on the two-component internal state. Each edge contributes a forward hopping block and its adjoint in the reverse direction, making $H$ Hermitian. The formula above is the unit-edge-weight case; the implementation also supports positive real edge weights and the corresponding weighted-degree matrix.
 
-obeys \(THT^{-1}=H\) and \(T^2=-I\). The lowest two-dimensional Kramers subspace is the **candidate logical subspace in this model**. Local and global controls are projected into it and checked for logical rank and conditioning.
+Rotations about different Pauli axes do not commute. Consequently, the order in which links are traversed along a path matters. Replacing the matrix-valued links with scalar hopping would erase this non-Abelian structure.
 
-This is an effective symmetry of the declared rotating-frame model. Detuning, phase error, non-SU(2) coupling, dissipation and driven-control imperfections can break it. It is not a claim of microscopic time-reversal protection or arbitrary-noise immunity in a device.
+### 3. What does the antiunitary symmetry tell us?
+
+For the ideal SU(2)-invariant Hamiltonian, the spin-1/2 time-reversal operator is
+
+```math
+\begin{aligned}
+T &= (I_{\mathrm{graph}}\otimes i\sigma_y)K,\\
+THT^{-1} &= H,
+\qquad
+T^2=-I.
+\end{aligned}
+```
+
+Here $K$ denotes complex conjugation. These relations give Kramers pairs in the ideal spectrum. The lowest two-dimensional Kramers subspace is the **candidate logical subspace in this model**; local and global controls are projected into it and checked for logical rank and conditioning.
+
+**Scope.** This is a symmetry of the ideal rotating-frame model, not a claim of microscopic time-reversal protection in a fabricated device. Detuning, phase errors, non-SU(2) coupling, dissipation and driven-control imperfections can break it.
 
 See [Architecture](docs/ARCHITECTURE.md) for the full convention and derivation.
 

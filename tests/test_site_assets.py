@@ -5,6 +5,8 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs" / "index.html"
 SITE_DIR = SITE.parent
+README = ROOT / "README.md"
+ARCHITECTURE = ROOT / "docs" / "ARCHITECTURE.md"
 
 class Parser(HTMLParser):
     def __init__(self):
@@ -58,3 +60,11 @@ def test_mathematical_model_uses_accessible_display_equations():
     for label in ("EDGE TRANSPORT", "GRAPH HAMILTONIAN", "ANTIUNITARY SYMMETRY"):
         assert label in source
     assert "candidate logical subspace in this model" in source
+
+
+def test_readme_and_architecture_use_github_native_math_blocks():
+    for path in (README, ARCHITECTURE):
+        source = path.read_text(encoding="utf-8")
+        assert source.count(chr(96) * 3 + "math") == 3, f"{path} should contain three display-math blocks"
+        assert "\\[" not in source and "\\]" not in source, f"{path} uses unsupported display delimiters"
+        assert "\\(" not in source and "\\)" not in source, f"{path} uses unsupported inline delimiters"
