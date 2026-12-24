@@ -1,9 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="Proposed transmon-mode scaling for SG2 and SG3"><rect width="1200" height="690" rx="16" fill="#fff"/><text x="56" y="53" font-size="29" font-weight="750" fill="#172b3b">Resource growth is geometry-dependent</text><text x="56" y="84" font-size="15" fill="#627686">Proposed dual-rail transmon-mode count at matched graph refinement levels.</text>
-<g stroke="#e6edf1"><line x1="112" y1="545" x2="1110" y2="545"/><line x1="112" y1="410" x2="1110" y2="410"/><line x1="112" y1="275" x2="1110" y2="275"/><line x1="112" y1="140" x2="1110" y2="140"/></g>
-<g font-size="13" fill="#627686" text-anchor="end"><text x="94" y="550">10</text><text x="94" y="415">100</text><text x="94" y="280">1,000</text></g>
-<g font-size="14" fill="#627686" text-anchor="middle"><text x="112" y="576">1</text><text x="361.5" y="576">2</text><text x="611" y="576">3</text><text x="860.5" y="576">4</text><text x="1110" y="576">5</text></g>
-<path d="M112 542 L361.5 510 L611 459 L860.5 390 L1110 324" fill="none" stroke="#23738d" stroke-width="4"/><path d="M112 532 L361.5 490 L611 420 L860.5 340 L1110 190" fill="none" stroke="#c18137" stroke-width="4"/>
-<g fill="#23738d"><circle cx="112" cy="542" r="6"/><circle cx="361.5" cy="510" r="6"/><circle cx="611" cy="459" r="6"/><circle cx="860.5" cy="390" r="6"/><circle cx="1110" cy="324" r="6"/></g><g fill="#c18137"><circle cx="112" cy="532" r="6"/><circle cx="361.5" cy="490" r="6"/><circle cx="611" cy="420" r="6"/><circle cx="860.5" cy="340" r="6"/><circle cx="1110" cy="190" r="6"/></g>
-<text x="1098" y="306" font-size="12" font-weight="700" fill="#23738d" text-anchor="end">732</text><text x="1098" y="173" font-size="12" font-weight="700" fill="#c18137" text-anchor="end">4,100</text>
-<line x1="112" y1="545" x2="1110" y2="545" stroke="#8ea0ad" stroke-width="1.5"/><text x="611" y="616" font-size="15" font-weight="650" fill="#627686" text-anchor="middle">Refinement level m</text><text transform="translate(30 345) rotate(-90)" font-size="15" font-weight="650" fill="#627686" text-anchor="middle">Proposed transmon modes · logarithmic scale</text>
-<rect x="56" y="634" width="1088" height="38" rx="9" fill="#f7fafb" stroke="#e2e9ed"/><text x="76" y="659" font-size="13.5" font-weight="650" fill="#172b3b">At level 5: SG2 = 732 modes; SG3 = 4,100 modes (5.60x as many).</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="Proposed dual-rail transmon-mode scaling for SG2 and SG3">
+<rect width="1200" height="690" rx="16" fill="#fff"/>
+<text x="56" y="53" font-size="29" font-weight="750" fill="#172b3b">Resource growth is geometry-dependent</text>
+<text x="56" y="84" font-size="15" fill="#627686">Proposed dual-rail transmon-mode count at matched graph refinement levels.</text>
+<line x1="112" y1="584.00" x2="1110" y2="584.00" stroke="#e6edf1"/>
+<text x="94" y="589.00" font-size="13" fill="#627686" text-anchor="end">10</text>
+<line x1="112" y1="416.53" x2="1110" y2="416.53" stroke="#e6edf1"/>
+<text x="94" y="421.53" font-size="13" fill="#627686" text-anchor="end">100</text>
+<line x1="112" y1="249.06" x2="1110" y2="249.06" stroke="#e6edf1"/>
+<text x="94" y="254.06" font-size="13" fill="#627686" text-anchor="end">1,000</text>
+<line x1="112.00" y1="132" x2="112.00" y2="584" stroke="#e6edf1" stroke-dasharray="3 6"/>
+<text x="112.00" y="614" font-size="14" fill="#627686" text-anchor="middle">1</text>
+<line x1="361.50" y1="132" x2="361.50" y2="584" stroke="#e6edf1" stroke-dasharray="3 6"/>
+<text x="361.50" y="614" font-size="14" fill="#627686" text-anchor="middle">2</text>
+<line x1="611.00" y1="132" x2="611.00" y2="584" stroke="#e6edf1" stroke-dasharray="3 6"/>
+<text x="611.00" y="614" font-size="14" fill="#627686" text-anchor="middle">3</text>
+<line x1="860.50" y1="132" x2="860.50" y2="584" stroke="#e6edf1" stroke-dasharray="3 6"/>
+<text x="860.50" y="614" font-size="14" fill="#627686" text-anchor="middle">4</text>
+<line x1="1110.00" y1="132" x2="1110.00" y2="584" stroke="#e6edf1" stroke-dasharray="3 6"/>
+<text x="1110.00" y="614" font-size="14" fill="#627686" text-anchor="middle">5</text>
+<rect x="874" y="110" width="236" height="58" rx="9" fill="#f5f8fa" stroke="#dce5ea"/>
+<line x1="890" y1="130" x2="916" y2="130" stroke="#23738d" stroke-width="4"/><text x="925" y="135" font-size="12" fill="#172b3b">SG2 · triangular</text>
+<line x1="890" y1="151" x2="916" y2="151" stroke="#c18137" stroke-width="4"/><text x="925" y="156" font-size="12" fill="#172b3b">SG3 · tetrahedral</text>
+<path d="M 112.00 570.74 L 361.50 504.10 L 611.00 429.21 L 860.50 351.06 L 1110.00 271.75" fill="none" stroke="#23738d" stroke-width="4"/><circle cx="112.00" cy="570.74" r="6" fill="#23738d" stroke="#fff" stroke-width="2"/><circle cx="361.50" cy="504.10" r="6" fill="#23738d" stroke="#fff" stroke-width="2"/><circle cx="611.00" cy="429.21" r="6" fill="#23738d" stroke="#fff" stroke-width="2"/><circle cx="860.50" cy="351.06" r="6" fill="#23738d" stroke="#fff" stroke-width="2"/><circle cx="1110.00" cy="271.75" r="6" fill="#23738d" stroke="#fff" stroke-width="2"/>
+<path d="M 112.00 533.59 L 361.50 444.58 L 611.00 347.03 L 860.50 247.05 L 1110.00 146.43" fill="none" stroke="#c18137" stroke-width="4"/><circle cx="112.00" cy="533.59" r="6" fill="#c18137" stroke="#fff" stroke-width="2"/><circle cx="361.50" cy="444.58" r="6" fill="#c18137" stroke="#fff" stroke-width="2"/><circle cx="611.00" cy="347.03" r="6" fill="#c18137" stroke="#fff" stroke-width="2"/><circle cx="860.50" cy="247.05" r="6" fill="#c18137" stroke="#fff" stroke-width="2"/><circle cx="1110.00" cy="146.43" r="6" fill="#c18137" stroke="#fff" stroke-width="2"/>
+<text x="1102.00" y="258.75" font-size="12" font-weight="700" fill="#23738d" text-anchor="end">732</text>
+<text x="1102.00" y="133.43" font-size="12" font-weight="700" fill="#c18137" text-anchor="end">4,100</text>
+<line x1="112" y1="584" x2="1110" y2="584" stroke="#8ea0ad" stroke-width="1.5"/>
+<text x="611" y="662" font-size="15" font-weight="650" fill="#627686" text-anchor="middle">Refinement level m</text>
+<text transform="translate(30 358) rotate(-90)" font-size="15" font-weight="650" fill="#627686" text-anchor="middle">Proposed transmon modes · logarithmic scale</text>
+<rect x="56" y="602" width="1088" height="42" rx="9" fill="#f7fafb" stroke="#e2e9ed"/>
+<text x="76" y="629" font-size="14" font-weight="650" fill="#172b3b">At level 5: SG2 = 732 modes; SG3 = 4,100 modes (5.60x as many).</text>
+</svg>

@@ -72,6 +72,8 @@ This is an effective symmetry of the declared rotating-frame model. Detuning, ph
 
 See [Architecture](docs/ARCHITECTURE.md) for the full convention and derivation.
 
+![Shared architecture pipeline from geometry to SU(2) transport, candidate logical controls and a proposed transmon mapping](docs/assets/rft-architecture-flow.svg)
+
 ## Two geometries, one comparison framework
 
 At level 1, the alternatives begin with:

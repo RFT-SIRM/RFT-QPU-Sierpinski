@@ -122,11 +122,20 @@ def _resource_chart():
         points = "".join(f'<circle cx="{x(index):.2f}" cy="{y(value):.2f}" r="6" fill="{color}" stroke="#fff" stroke-width="2"/>' for index, value in enumerate(values))
         return f'<path d="{path}" fill="none" stroke="{color}" stroke-width="4"/>{points}'
 
+    legend = (
+        f'<rect x="874" y="110" width="236" height="58" rx="9" fill="#f5f8fa" stroke="#dce5ea"/>'
+        f'<line x1="890" y1="130" x2="916" y2="130" stroke="{SG2}" stroke-width="4"/>'
+        f'<text x="925" y="135" font-size="12" fill="{NAVY}">SG2 · triangular</text>'
+        f'<line x1="890" y1="151" x2="916" y2="151" stroke="{SG3}" stroke-width="4"/>'
+        f'<text x="925" y="156" font-size="12" fill="{NAVY}">SG3 · tetrahedral</text>'
+    )
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Proposed dual-rail transmon-mode scaling for SG2 and SG3">
 <rect width="{width}" height="{height}" rx="16" fill="#fff"/>
 <text x="56" y="53" font-size="29" font-weight="750" fill="{NAVY}">Resource growth is geometry-dependent</text>
 <text x="56" y="84" font-size="15" fill="{MUTED}">Proposed dual-rail transmon-mode count at matched graph refinement levels.</text>
 {"".join(grid)}
+{legend}
 {series(sg2_modes, SG2)}
 {series(sg3_modes, SG3)}
 <text x="{x(4)-8}" y="{y(sg2_modes[-1])-13}" font-size="12" font-weight="700" fill="{SG2}" text-anchor="end">{sg2_modes[-1]:,}</text>
