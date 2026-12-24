@@ -10,8 +10,12 @@ class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.refs, self.missing_alt = [], [], []
+        self.math_blocks = []
+        self.equation_rows = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "math": self.math_blocks.append(a)
+        if "equation-row" in a.get("class", "").split(): self.equation_rows.append(a)
         if "id" in a: self.ids.append(a["id"])
         if tag == "img":
             if not a.get("alt"): self.missing_alt.append(a.get("src"))
@@ -40,3 +44,17 @@ def test_site_contains_current_model_and_open_blocker():
         assert token.lower() in s.lower()
     assert "protected doublet" not in s.lower()
     assert "gauge protection" not in s.lower()
+
+
+def test_mathematical_model_uses_accessible_display_equations():
+    source = SITE.read_text(encoding="utf-8")
+    p = Parser()
+    p.feed(source)
+    assert len(p.math_blocks) == 3
+    assert len(p.equation_rows) == 3
+    assert all(block.get("display") == "block" for block in p.math_blocks)
+    assert all(block.get("aria-label") for block in p.math_blocks)
+    assert "class=\"formula\"" not in source
+    for label in ("EDGE TRANSPORT", "GRAPH HAMILTONIAN", "ANTIUNITARY SYMMETRY"):
+        assert label in source
+    assert "candidate logical subspace in this model" in source
