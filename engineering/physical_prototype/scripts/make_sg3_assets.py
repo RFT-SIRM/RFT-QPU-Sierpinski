@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create publication-style SG3 topology and numerical scaling figures."""
+"""Create SG3-specific figures and refresh the shared SG2/SG3 comparisons."""
 from __future__ import annotations
 import sys
 from pathlib import Path
@@ -95,28 +95,8 @@ def curves():
     ax.set_yscale('log'); ax.set_xlabel('Sierpiński tetrahedron level m'); ax.set_ylabel('Count (log scale)')
     ax.set_title('SG3 hardware-resource scaling (structural counts)')
     ax.legend(); ax.grid(True,which='both',alpha=.25)
-    save_both(fig,'sg3_resource_scaling')
-    # Direct SG2/SG3 comparison using the same index-oriented QPU convention.
-    comp=json.loads((RESULTS/'sg2_sg3_spectral_comparison.json').read_text())
-    levels_cmp=[r['level'] for r in comp]
-    d2gap=[r['sg2_gap_over_J'] for r in comp]
-    d3gap=[r['sg3_gap_over_J'] for r in comp]
-    fig,ax=plt.subplots(figsize=(8.4,5.6))
-    ax.plot(levels_cmp,d2gap,marker='o',linewidth=2,label='SG2 triangle')
-    ax.plot(levels_cmp,d3gap,marker='s',linewidth=2,label='SG3 tetrahedron')
-    ax.set_yscale('log'); ax.set_xlabel('Refinement level m'); ax.set_ylabel('Leakage gap Δ/J')
-    ax.set_title('Ideal spectral gap: SG2 versus SG3')
-    ax.legend(); ax.grid(True,which='both',alpha=.25)
-    save_both(fig,'sg2_sg3_gap_comparison')
-    d2g=[r['sg2_best_local_g_eff'] for r in comp]
-    d3g=[r['sg3_best_local_g_eff'] for r in comp]
-    fig,ax=plt.subplots(figsize=(8.4,5.6))
-    ax.plot(levels_cmp,d2g,marker='o',linewidth=2,label='SG2 triangle')
-    ax.plot(levels_cmp,d3g,marker='s',linewidth=2,label='SG3 tetrahedron')
-    ax.set_yscale('log'); ax.set_xlabel('Refinement level m'); ax.set_ylabel('Best local g_eff')
-    ax.set_title('Ideal local-control scale: SG2 versus SG3')
-    ax.legend(); ax.grid(True,which='both',alpha=.25)
-    save_both(fig,'sg2_sg3_local_control_comparison')
+    save_both(fig,'sg3_resource_channels')
+
 
 
 def csv_dict(path):
@@ -126,4 +106,6 @@ def csv_dict(path):
 if __name__=='__main__':
     levels_data=json.loads((RESULTS/'sg3_spectral_results.json').read_text())['levels']
     topology(); curves()
-    print('Generated SG3 topology and scaling figures in',OUT)
+    from render_research_figures import render
+    render(OUT)
+    print('Generated SG3-specific and matched SG2/SG3 research figures in',OUT)

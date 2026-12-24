@@ -1,139 +1,92 @@
-# Validation plan — current state and acceptance gates
+# Validation plan — from mathematical model to measured device
 
-**Review date:** 12 November 2026  
-**Engineering checkpoint:** v0.4-rc1 public research baseline; numerical model only, not a hardware release.
+**Review date:** 24 December 2026  
+**Reviewed software baseline:** 89c861b253d14ff37c990ee4a5591fb26b88d55f  
+**Recorded post-merge verification:** [GitHub Actions run 51480567616](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616) — successful  
+**Scope:** finite-graph models, numerical software and proposed circuit mappings. No fabricated or measured device is recorded.
 
-## Current baseline
+## Current position
 
-Stages 1–11B are recorded in this repository. Stage 11B has:
-- an initial full three-mode rebuild in the re-quantized coupler basis;
-- 120/240/480 temporal-grid convergence for the initial baseline, with archived complex matrices;
-- a later local pulse retune with reported five-level 480-grid metrics and five-/six-level comparisons;
-- only a seven-level 120-grid spot check for the retuned point.
+The repository contains two finite-graph geometry families (SG2 and SG3), a shared SU(2) spinor Hamiltonian, low-energy doublet and projected-control calculations, proposed transmon-mode mappings, static two-cell projections, first-order drive screens, exact finite-structure audits, regression tests and CI benchmarks.
 
-The local retune raw JSON/NPZ artifacts are not tracked. The selected point is recorded in the root README and in the Stage 11B local-retune note. It must be archived with a reproducing runner before it is treated as a fully reproducible numerical release artifact.
+**Gate 0 is complete for the reviewed source baseline. Gate 1 remains open.** Software validation is necessary, but it is not circuit feasibility, fabrication readiness or experimental validation.
 
-A passing numerical test suite verifies the code and mathematical model represented by the tests. It does not validate a fabricated device. Public release invites independent scrutiny; it does not imply that the remaining engineering gates have passed.
+## Gate 0 — software and mathematical-model integrity
 
-## Gate 0 — software/model integrity
+**Status: complete for the reviewed source baseline.**
 
-**Status: completed for the recorded pre-release checkpoint.**
+- [x] Canonical SG2 and SG3 graph recursion and level counts through level 5.
+- [x] SU(2) edge-transport Hamiltonian, canonical edge orientation and reverse-edge adjoint.
+- [x] Hermiticity, effective antiunitary symmetry, time-reversal and projected-control regression checks.
+- [x] Dense and sparse solver regression; SG2 and dimension-two simplex graph structure comparison through levels 0–5.
+- [x] Arithion v0.2.1 exact SG2 graph and integer-Laplacian audit.
+- [x] Exact rational SU(2) non-commutation and closed-face gauge-covariance checks at a separate Pythagorean point.
+- [x] Rational interval enclosure for the default sqrt(2)/2 coefficient.
+- [x] SG2 before/after benchmark with JSON/SVG CI artifact.
+- [x] Post-merge Actions run 51480567616 passed on the reviewed source commit.
 
-- [x] Canonical finite graph construction and level counts.
-- [x] SU(2) edge-transport Hamiltonian.
-- [x] Hermiticity, covariance and effective-symmetry regression tests.
-- [x] Candidate spectrum, leakage gap and projected-control analysis.
-- [x] Coefficient export and two-cell static projection.
-- [x] Circuit-model and Stage 11B baseline regression tests.
-- [x] Historical local test record: 75 passed.
-- [x] Merged Stage 11B PR #5 CI: run #23 succeeded on its reviewed head.
+The exact rational gauge test uses a separate Pythagorean point. The default theta=pi/2 link coefficient sqrt(2)/2 is checked by interval enclosure; it is not represented as an exact matrix over Q(i).
 
-The public-release baseline at db606c428183aab0b637ce449d08b604d260e0e4 passed GitHub Actions run #29: 78 tests passed, followed by successful level-1, two-cell, and graph-wide qutrit/Floquet reproductions. Later code changes require their own CI result.
+## Gate 1 — physical circuit and complex-phase feasibility
 
-## Gate 1 — finite graph and proposed hardware coefficient map
+**Status: open; active engineering bottleneck.**
 
-**Status: implemented numerically; physical phase-realization issue remains open.**
+- [ ] Derive a physical coupler Hamiltonian for each required complex exchange channel.
+- [ ] Resolve the resonant complex SG2 Z link.
+- [ ] Resolve the resonant complex SG3 Z and X links.
+- [ ] Validate a multipath/static-flux or auxiliary Floquet phase-generation circuit, or revise the rotating-frame/frequency plan.
+- [ ] Redesign the SG2 nine-tone drive allocation and clear first-order collision candidates.
+- [ ] Redesign the SG3 multitone allocation and clear its zero-margin primary collisions.
+- [ ] Extract residual ZZ, exchange, Stark shifts, sidebands and spectator interactions.
+- [ ] Simulate multi-level transmons and couplers with declared approximations.
+- [ ] Replace nominal parameters with layout-extracted values and independent EM/circuit-QED review.
 
-The level-1 tile has 6 graph sites, 9 graph edges, 3 non-commuting face links, 12 transmon modes and 22 effective exchange channels.
+Current first-order screens:
+- SG2: 73 primary and 653 conditional warnings; simultaneous operation is not cleared.
+- SG3: 2,156 primary and 16,580 total warnings in the degree-only plan. An exploratory 5,000-sample frame search gives 135 primary and 3,452 total, but the minimum primary margin remains zero.
 
-Required before circuit qualification:
-- [ ] Preserve edge orientation and all complex amplitudes in a device-level netlist.
-- [ ] Resolve the resonant complex Z edge using a multi-path/static-flux or auxiliary Floquet embodiment, or revise the frame/frequency plan.
-- [ ] Derive the physical coupler Hamiltonian for each channel.
-- [ ] Include residual ZZ, static exchange, spectator terms and higher transmon levels.
-- [ ] Verify rotating-wave and parametric-drive approximations against the proposed device.
+These are resonance candidates, not transition probabilities or measured error rates. SG2 and SG3 counts come from different channel networks and are not directly comparable.
 
-## Gate 2 — graph-wide multitone feasibility
-
-**Status: not cleared.**
-
-The existing first-order screen reports:
-- 73 primary-tone warnings within 10 MHz;
-- 653 conditional harmonic/intermodulation warnings;
-- 0 MHz minimum primary margin.
-
-These are resonance candidates, not measured error rates or a full Floquet/Sambe solution.
-
-Required:
-- [ ] Redesign the six frame offsets and frequency assignment.
-- [ ] Measure or extract the complex 22×22 channel-transfer matrix.
-- [ ] Include actual coupler and pump response.
-- [ ] Run multitone Floquet/circuit simulation and open-system validation.
-- [ ] Demonstrate simultaneous operation experimentally before enabling the full nine-tone schedule.
-
-## Gate 3 — Stage 11B re-quantized three-mode gate model
-
-**Status: initial baseline and local nominal retune recorded; full convergence and uncertainty qualification remain open.**
-
-The initial baseline was rebuilt at shifted DC flux in the new local SQUID eigenbasis. The tracked baseline covers charge cutoff 10, five retained levels per mode, a 125-dimensional product Hilbert space, and 120/240/480 time grids.
-
-The later selected local retune is:
-- bias 0.25884589447013934 Φ₀;
-- pump 987.6171621707836 MHz;
-- amplitude 0.0199946062 Φ₀;
-- requested duration 1.081140796 μs;
-- raised-cosine ramp of 8 pump periods.
-
-At five retained levels and 480 steps per period, the local README record gives projected process overlap 0.9999999793763371 after local-Z fitting and average logical-state fidelity including leakage 0.9999999803654352. The six-level 480-grid process overlap is 0.999999967757. The seven-level 240/480 propagation remains incomplete.
-
-Required:
-- [ ] Add the raw fine-retune JSON/NPZ files to the repository with their original manifests and hashes.
-- [ ] Add an exact runner/configuration that reproduces the selected local point.
-- [ ] Complete seven-level 240/480 temporal propagation.
-- [ ] Compare phase-aligned full matrices across five, six and seven retained levels.
-- [ ] Extend the full driven charge-cutoff study.
-- [ ] Turn local deterministic searches into uncertainty and worst-case tolerance maps.
-
-All Stage 11B process results are closed-system model projections, not measured gate fidelity.
-
-## Gate 4 — circuit/noise qualification
-
-**Status: not started as a measured-device programme.**
-
-- [ ] Replace Stage-3 nominal capacitances/Josephson parameters with layout-extracted values.
-- [ ] Obtain independent EM/circuit-QED review.
-- [ ] Measure or specify a realistic flux-line transfer function, bandwidth, delay and distortion.
-- [ ] Characterise pump phase noise, amplitude noise and cross-channel crosstalk.
-- [ ] Add T1/T2, thermal occupation, relaxation, dephasing, leakage and spectator dynamics.
-- [ ] Include fabrication variation and repeated-cooldown drift.
-- [ ] Resolve packaging, filtering, magnetic environment and readout architecture.
-
-## Gate 5 — one-cell fabricated demonstrator
+## Gate 2 — one-cell fabricated demonstrator
 
 **Status: not fabricated or measured.**
 
-Acceptance requires a 12-transmon tile, spectroscopy of all modes, calibration of all complex hopping amplitudes/phases, reconstruction of the candidate doublet and leakage gap, projected X/Y/Z control tomography, reset/readout calibration, measured leakage and coherence, and repeatability across cooldowns.
+Candidate level-1 mappings:
+- SG2: 6 graph sites, 9 graph edges, 12 transmon modes and 22 non-zero effective exchange matrix elements.
+- SG3: 10 graph sites, 24 graph edges, 20 transmon modes and 54 non-zero effective exchange matrix elements.
 
-A single successful cell demonstrates one logical element only; it does not demonstrate a universal processor.
+Acceptance requires fabrication and packaging; spectroscopy; complex-amplitude calibration; effective-Hamiltonian reconstruction; measurement of the doublet, leakage, T1/T2 and thermal population; projected-control tomography; and repeated-cooldown stability.
 
-## Gate 6 — two-cell entangling demonstrator
+## Gate 3 — two-cell entangling demonstrator
 
-**Status: static numerical projection only.**
+**Status: static model projections only.**
 
-The model's two-cell interaction coefficient is 0.00783608327 χ. The ideal 6.38074 μs time estimate assumes χ/(2π) = 10 MHz.
+The stored static logical-subspace projections give:
+- SG2: 24 data modes, coefficient 0.00783608327 chi, canonical ideal ZZ phase-pi/4 time 1.595 μs at assumed chi/(2pi)=10 MHz.
+- SG3: 40 data modes, coefficient 0.00295507982 chi, canonical ideal ZZ phase-pi/4 time 4.230 μs at the same assumed scale.
 
-Acceptance requires:
-- [ ] Two calibrated level-1 cells (24 data transmons).
-- [ ] Four cross-Kerr channels with the required sign pattern.
-- [ ] Calibrated pulse and measured non-local gate invariant/process tomography.
-- [ ] Leakage, spectator effects, crosstalk and repeatability measurements.
+These are not pulse sequences or measured gate times.
 
-## Gate 7 — modular scale-up and protection claims
+Acceptance requires two calibrated cells, physical implementation of the cross-Kerr channels and sign pattern, calibrated pulse envelopes, process tomography or a suitable non-local invariant, and leakage/spectator/repeatability measurements.
+
+## Gate 4 — open-system and circuit qualification
+
+**Status: not qualified.**
+
+Required work includes layout-extracted parameters, independent EM/circuit-QED review, flux-line transfer and distortion, pump phase/amplitude noise, T1/T2, thermal occupation, relaxation, dephasing, leakage, spectator/readout dynamics, fabrication variation and comparison against measured data with uncertainty budgets.
+
+The Stage 11B A–coupler–B model is a three-mode closed-system calculation. The initial 120/240/480 baseline is tracked. The later local retune does not yet have all raw JSON/NPZ outputs and an exact reproduction runner in the repository.
+
+## Gate 5 — modular scale-up
 
 **Status: future work.**
 
-Only after single-cell and two-cell hardware acceptance:
-1. replicate calibrated level-1 cells;
-2. start with nearest-neighbour modules and measured inter-cell coupling;
-3. validate simultaneous controls, readout and correlated errors;
-4. consider larger or fractal module-level connectivity from measured data;
-5. make protection or fault-tolerance claims only after a measured logical-error suppression experiment.
+Replicate calibrated level-1 cells, measure inter-cell coupling and correlated errors, validate simultaneous independent operations and readout, establish calibration automation, and evaluate larger graph modules only from measured resource and error data.
 
-## Evidence vocabulary
+## Gate 6 — protection and fault-tolerance claims
 
-- **Analytic / formal:** identities or proofs within stated assumptions.
-- **Numerical:** output from a specified finite matrix or circuit model.
-- **Proposed engineering:** coefficient maps and device designs without fabrication evidence.
-- **Experimental:** measured hardware results only.
+**Status: not established.**
 
-Keep these labels consistent across the README, partner material, validation reports and any later public release.
+A fault-tolerance-compatible gate set, measured error-correction/leakage-reduction protocol, logical error suppression with increasing code size, and independently reproducible device data are required.
+
+A passing software workflow is Gate 0 only. It is not a circuit-feasibility result, hardware qualification or fault-tolerance demonstration.

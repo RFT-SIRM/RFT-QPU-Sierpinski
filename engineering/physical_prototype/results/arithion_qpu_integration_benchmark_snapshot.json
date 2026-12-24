@@ -1,0 +1,50 @@
+{
+  "schema": "rft-qpu-sg2-benchmark-snapshot-v1",
+  "source": {
+    "workflow_run_id": 51479040972,
+    "workflow_run_url": "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972",
+    "post_merge_verification_run_id": 51480567616,
+    "post_merge_verification_url": "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616",
+    "artifact_id": 17723343066,
+    "artifact_name": "arithion-qpu-integration-benchmark",
+    "artifact_sha256": "db1476e6dcfc1231c5df36f67bc147b4ea15847ac42431aac4727f524a9130b2",
+    "measurement_protocol": "One warm-up per path; median of three measured runs on the same hosted runner."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "levels": [
+    {
+      "level": 4,
+      "modes": 246,
+      "dense_seconds": 0.022234210999982906,
+      "shared_seconds": 0.03064262400002349,
+      "dense_over_shared_speedup": 0.725597487994692,
+      "dense_matrix_storage_bytes": 968256,
+      "shared_matrix_storage_bytes": 968256,
+      "matrix_storage_reduction_factor": 1.0,
+      "interpretation": "Dense branch retained; shared analysis path was slower in this measurement and did not reduce matrix storage."
+    },
+    {
+      "level": 5,
+      "modes": 732,
+      "dense_seconds": 0.18744345000001772,
+      "shared_seconds": 0.09348915999999008,
+      "dense_over_shared_speedup": 2.0049752292141423,
+      "dense_matrix_storage_bytes": 8573184,
+      "shared_matrix_storage_bytes": 88852,
+      "matrix_storage_reduction_factor": 96.48836267050827,
+      "max_first_eight_eigenvalue_abs_error": 5.3013149425851225e-15,
+      "leakage_gap_abs_error": 5.88418203051333e-15,
+      "best_local_control_abs_error": 2.4875934645507414e-15,
+      "best_local_control_vertex": 365,
+      "max_low_eigenpair_residual": 1.194235660342288e-13,
+      "low_eigenvector_orthogonality_error_fro": 2.0431406266245527e-15,
+      "interpretation": "CSR/eigsh path; observed 2.005x runtime speedup and 96.49x lower Hamiltonian storage."
+    }
+  ],
+  "evidence_boundary": "Hosted-runner software benchmark only. Not a quantum-hardware performance test, gate-speed result or quantum-advantage claim."
+}

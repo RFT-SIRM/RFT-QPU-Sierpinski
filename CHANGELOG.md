@@ -1,31 +1,35 @@
 # Changelog
 
-All notable repository software releases are documented here. Version tags identify immutable source snapshots. Engineering and hardware evidence boundaries remain explicit.
+Version headings identify source snapshots. A prepared version is not a published GitHub release until its tag and release record exist. Engineering and hardware evidence boundaries are explicit.
 
-## [1.1.0] — 2026-12-24
+## [1.1.0] — prepared 2026-12-24; GitHub tag/release pending
 
 ### Added
 - Pinned Arithion v0.2.1 as an optional engineering audit dependency.
-- Exact finite-SG2 graph, degree, canonical edge, and integer Laplacian cross-checks through level 5.
-- Exact rational SU(2) connection regression for non-commutation and closed-face holonomy gauge covariance.
-- A 30-digit rational interval enclosure for the default pi/2 link coefficient sqrt(2)/2 without coercing it into Q(i).
-- Reproducible SG2 dense-versus-shared-solver benchmark with JSON and SVG CI artifacts.
+- Exact finite-SG2 graph, degree, canonical edge and integer-Laplacian cross-checks.
+- Exact rational SU(2) regression for non-commutation and closed-face gauge covariance.
+- A 30-digit rational interval enclosure for the default pi/2 link coefficient sqrt(2)/2, without coercing it into Q(i).
+- Reproducible SG2 dense-versus-shared-solver benchmark and CI artifact.
+- This documentation and visualization refresh: a research overview, matched SG2/SG3 charts, a two-cell projection figure and a model-to-hardware validation roadmap.
+- A standard-library SVG renderer that regenerates comparative figures from checked-in numerical data and the archived benchmark snapshot.
 
 ### Changed
 - Route SG2 spectral analysis through the shared SG2/SG3 low-spectrum and Kramers-control implementation.
-- Retain dense diagonalization through Hilbert dimension 512 and use the existing CSR/eigsh implementation above that threshold.
-- Align repository, package, citation, and Zenodo metadata with the v1.1.0 release.
+- Retain dense diagonalization through Hilbert dimension 512 and use CSR/eigsh above that threshold.
+- Rework the README as a research narrative: question, model, geometry trade-offs, computational checks, circuit blockers and next validation gates.
+- Align architecture, comparison, validation, evidence-boundary, engineering-package, result-summary, risk-register and partner-brief documents.
+- Correct the two-cell controlled-phase presentation: canonical ZZ phase-pi/4 estimates are 1.595 microseconds (SG2) and 4.230 microseconds (SG3) at the stated assumed chi/(2pi) = 10 MHz scale. Historical helper values are four times larger and remain legacy comparisons.
+- Align publication status with the actual GitHub state: source metadata is prepared for 1.1.0, while the latest published tag remains v1.0.1 until the next release is created.
 
 ### Verification
-- GitHub Actions run 51479040972 passed the full test suite, device calculation, two-cell projection, graph-wide Floquet audit, and before/after benchmark.
+- Source-baseline GitHub Actions run 51480567616 passed, including repository/prototype tests, device calculation, two-cell projection, graph-wide Floquet audit, exact Arithion checks and benchmark artifact creation.
 - SG2 level 5: 2.005x observed solver speedup and 96.49x lower Hamiltonian storage on the hosted runner; first-eight-eigenvalue maximum absolute difference 5.31e-15.
-- SG2 level 4 remains dense; this run was 0.726x relative to the previous baseline because of the additional structural checks. No speedup is claimed for that level.
+- SG2 level 4 remains dense; the shared path was slower in the recorded comparison and matrix storage was unchanged. No speedup is claimed for that level.
 
 ### Evidence boundary
-This release changes the finite numerical-analysis path and adds exact structural audit coverage. It does not change the graph model, physical Hamiltonian, device mapping, coupler model, pulse design, or hardware parameters. It does not establish a fabricated or measured device, gate fidelity, fabrication readiness, fault tolerance, or quantum advantage.
+This source update changes the finite numerical-analysis path, adds exact audit coverage and improves documentation and reproducible figures. It does not change the physical graph model, Hamiltonian, device mapping, coupler model, pulse design or hardware parameters. It does not establish a fabricated or measured device, gate fidelity, fabrication readiness, fault tolerance or quantum advantage.
 
-## [1.0.1] — 2026-12-10
+## [1.0.1] — published 2026-12-17
 
-- Initial Zenodo-archived repository release.
-- Release record referenced the Evgeny-Theorem and Phi-Genesis software records.
-- Earlier v1.0.1 remains an immutable historical snapshot; this release does not rewrite its archive.
+- Initial public GitHub/Zenodo software release for the repository.
+- The immutable v1.0.1 tag remains the historical published snapshot; subsequent source updates do not rewrite it.

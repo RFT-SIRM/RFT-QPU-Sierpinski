@@ -1,94 +1,81 @@
-# RFT-QPU-Sierpinski — engineering model package v0.2.0 (repository release v1.1.0)
+# RFT-QPU-Sierpinski — physical-prototype model package
 
-**Release channel:** public research and engineering baseline under BUSL-1.1 with a supplemental patent grant. This package is a numerical and circuit-model record, not a fabricated device, foundry package, tape-out release or experimental hardware result.
+**Package source version:** 0.2.0  
+**Repository source baseline:** 24 December 2026  
+**Scope:** finite-graph numerical and circuit models; not a fabricated device, foundry package, tape-out release or experimental result.
 
-The source licence permits non-production use under its terms. Production or manufacturing requires a separate written commercial agreement. The supplemental patent grant is limited to claims the Licensor actually controls and does not enlarge the source-licence scope. See the root [LICENSE](../../LICENSE), [PATENTS.md](../../PATENTS.md) and [IP and licensing](../../IP_AND_LICENSING.md).
+The package translates the SG2/SG3 spinor-graph models into proposed transmon-mode coefficients, projected controls, static two-cell interactions, drive-collision screens and staged circuit-validation work. It is an engineering research record, not a claim that a proposed circuit is ready to fabricate.
 
-## Scope
+## Included work
 
-The package contains the level-1 Sierpiński SU(2) graph model and proposed 12-transmon mapping, two-cell projected-interaction study, graph-wide Floquet collision audit, circuit-derived three-mode SQUID-coupler work (Stages 1–4), and the subsequent logical-gate exploration (Stages 5–11B).
+- SG2 triangular and SG3 tetrahedral finite-graph Hamiltonians.
+- Ideal spectra, candidate doublets, leakage gaps and projected local/global controls.
+- Proposed dual-rail transmon mappings and effective exchange-channel exports.
+- Static two-cell logical-subspace interaction projections.
+- First-order graph-wide drive-collision screens.
+- Three-mode A–coupler–B circuit studies, including the tracked initial Stage 11B baseline.
+- Shared dense/sparse SG2/SG3 spectrum analysis.
+- Optional pinned Arithion exact graph and rational-gauge audits.
+- Regression tests, CI workflows, benchmark JSON/SVG artifacts, figures and validation documents.
 
-## Reproduce the complete test suite
+## Reproduce tests and figures
 
 From the repository root:
 
     python -m pip install -e 'engineering/physical_prototype[test,engine-audit]'
     python -m pytest -q tests engineering/physical_prototype/tests
+    python engineering/physical_prototype/scripts/render_research_figures.py
 
-Historical local pre-release preparation used Python 3.14.2 and recorded 75 passing tests. The v1.1.0 release candidate passed GitHub Actions run [51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972), including the complete test suite, level-1 device calculation, two-cell projection, graph-wide Floquet audit, and SG2 before/after benchmark. This is software/model verification, not hardware qualification.
+The SVG renderer reads the checked-in SG2/SG3 spectral comparison JSON, two-cell projection JSON, graph builders and archived benchmark snapshot. It recreates matched-geometry charts without re-running benchmark measurements. The optional engine-audit extra installs Arithion v0.2.1 at the fixed commit declared in package metadata; Arithion supplies exact finite-structure and rational-gauge audits, not the numerical eigensolver.
+
+The reviewed software baseline passed [GitHub Actions run 51480567616](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616). That run included the full test suite, level-1 device calculation, two-cell static projection, graph-wide Floquet screen and SG2 before/after benchmark.
+
+## Solver and exact-audit boundary
+
+The shared low-spectrum implementation retains dense Hermitian diagonalization through Hilbert dimension 512 and uses SciPy CSR/eigsh above that threshold. SG2 now uses the same path as SG3. The graph construction, canonical vertex/face ordering, edge transport assignment, Hamiltonian and proposed hardware mapping are unchanged.
+
+Arithion v0.2.1 checks the finite SG2 graph order, degree sequence, integer Laplacian, exact rational SU(2) link structure, non-commutation and closed-face gauge covariance. The exact rational gauge point is separate from the default theta=pi/2 coefficient sqrt(2)/2; the latter is enclosed by rational intervals, not represented as a Gaussian-rational number.
+
+The recorded CI benchmark measured:
+- SG2 level 4: 0.022234 s dense baseline and 0.030643 s shared path; the shared path was slower and matrix storage was unchanged.
+- SG2 level 5: 0.187443 s dense baseline and 0.093489 s shared path; 2.005× observed speedup and 96.49× lower Hamiltonian storage.
+
+These timings are hosted-runner software measurements, not hardware benchmarks. See the [integration audit](docs/ARITHION_INTEGRATION_AUDIT.md) and [benchmark artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066).
 
 ## Stage map
 
 | Stage | Work recorded | Evidence boundary |
 |---|---|---|
-| 1 | Effective three-mode nonlinear coupler stress model | Exploratory reduced model |
+| 1 | Effective three-mode nonlinear-coupler stress model | Exploratory reduced model |
 | 2 | Static and dynamic parameter sweeps | Declared effective-model assumptions |
-| 3 | Three-node charge-basis circuit model | Nominal capacitance/Josephson assumptions; not layout extraction |
+| 3 | Three-node charge-basis circuit model | Nominal parameters; not layout extraction |
 | 4 | Full four-state driven-gate checkpoint | Closed-system calculation |
-| 5–6 | Full logical matrices, phase alignment and fixed-duration convergence | Retained Stage-5 local coupler basis |
-| 7–8 | Harmonic, chirp and envelope exploration | Exploratory controls |
-| 9–10 | Shifted-bias pulse refinement and 120/240/480 convergence | Retained Stage-5 local coupler basis |
+| 5–6 | Logical matrices, phase alignment and fixed-duration convergence | Retained Stage-5 local coupler basis |
+| 7–8 | Harmonic, chirp and envelope exploration | Exploratory control searches |
+| 9–10 | Shifted-bias pulse refinement and convergence checks | Nominal closed-system model |
 | 11A | Local SQUID re-quantization at shifted DC flux | Local-basis audit |
-| 11B baseline | Full three-mode rebuild and 120/240/480 gate convergence in the re-quantized basis | Tracked nominal closed-system result |
-| 11B local retune | Bias/frequency and amplitude/duration local search; five-/six-level check | Reported in README; raw fine-retune JSON/NPZ not tracked |
+| 11B baseline | Three-mode A–coupler–B rebuild with 120/240/480 convergence | Tracked closed-system baseline |
+| 11B local retune | Selected local point and reported five-/six-level comparisons | Raw fine-retune JSON/NPZ artifacts are incomplete; not fully reproducible |
 
-## Stage 11B evidence distinction
-
-The initial baseline is stored in:
-- docs/STAGE11B_REQUANTIZED_GATE.md;
-- results/stage11b_requantized_gate.json;
-- results/stage11b_requantized_gate_matrices.npz.
-
-The later selected local operating point and its SHA-256 fingerprints are described in docs/STAGE11B_LOCAL_RETUNE_NOTE.md. The original retune matrices and JSON files are not stored here, so the retune must not be described as fully reproducible from the tracked artifacts.
-
-The A–coupler–B model is a three-mode gate subsystem. It is not the full 12-mode level-1 graph Hamiltonian.
-
-## Arithion exact audit and shared SG2 sparse solver
-
-The SG2 low-spectrum analysis now uses the shared SG2/SG3 solver: dense Hermitian diagonalization through dimension 512 and sparse CSR/eigsh above that threshold. The pinned Arithion v0.2.1 audit checks the finite SG2 graph order, integer Laplacian, exact rational SU(2) connection structure, and an interval enclosure for the default pi/2 link coefficient. The benchmark records before/after numerical equivalence, residuals, timing, and storage. See [the integration audit](docs/ARITHION_INTEGRATION_AUDIT.md).
-
-This is a software/numerical-model improvement. Arithion is not used as the sparse eigensolver, and no hardware performance or measured-gate claim follows.
-
-## Arithion exact audit and shared SG2 sparse-spectrum benchmark
-
-The optional `engine-audit` extra installs Arithion v0.2.1 at a fixed commit. Its checks are independent exact finite-structure audits; Arithion is not the numerical eigensolver. The SG2 analysis uses the repository's shared SG2/SG3 eigensolver and selects CSR/eigsh above Hilbert dimension 512.
-
-The reproducible CI comparison at SG2 level 5 measured 0.187443 s for the dense baseline and 0.093489 s for the shared path (2.005x on that hosted runner). Hamiltonian storage fell from 8,573,184 to 88,852 bytes (96.49x), with a maximum first-eight-eigenvalue absolute difference of 5.31e-15. Level 4 remains dense and ran slower because the shared path adds checks; it is not claimed as a speedup. See [the complete audit](docs/ARITHION_INTEGRATION_AUDIT.md) and the [CI benchmark artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066).
+The A–coupler–B calculation is a three-mode gate subsystem, not a complete 12-mode SG2 or 20-mode SG3 tile simulation. Its closed-system process overlap is not measured gate fidelity.
 
 ## Current physical blockers
 
-1. The resonant complex Z link requires complex diagonal hopping amplitudes; one real static coupler does not implement them.
-2. The current graph-wide nine-tone plan has 73 primary and 653 conditional warnings and is not cleared for simultaneous operation.
-3. The gate model remains closed-system and omits measured/target T1/T2, thermal population, pump phase noise, flux-line transfer, delay, distortion and crosstalk.
+1. The resonant complex SG2 Z link needs a physical phase-generation mechanism; one real static resonant coupler is insufficient.
+2. The SG2 first-order nine-tone screen has 73 primary and 653 conditional warnings; simultaneous operation is not cleared.
+3. SG3 has resonant complex Z and X links; its degree-only schedule has 2,156 primary and 16,580 total first-order warnings. The exploratory frame search still has zero minimum primary margin.
 4. Nominal capacitances and Josephson parameters have not been replaced by layout-extracted values.
-5. The project has no fabricated or measured device and no independent hardware qualification.
+5. T1/T2, thermal population, open-system dynamics, flux-line transfer, pump phase noise, full crosstalk, measured readout and repeated-cooldown stability remain unqualified.
+6. No chip has been fabricated or measured. No measured gate fidelity, tape-out readiness, fault tolerance or quantum advantage is claimed.
 
 ## Output map
 
 - src/rft_qpu/ — graph, Hamiltonian, hardware, control, coupler and gate models.
-- scripts/ — reproducible model, sweep and audit runners.
-- tests/ — regression tests.
-- docs/ — engineering stage reports, validation gates and risk register.
-- results/ — JSON/CSV outputs and tracked NPZ archives.
-- hardware/level1/ — proposed coefficient and channel tables; not a foundry-ready netlist.
+- scripts/ — reproducible model, sweep, audit and figure-rendering runners.
+- tests/ — package regression tests.
+- docs/ — engineering stages, validation gates, reports and risk register.
+- results/ — JSON/CSV outputs and tracked numerical archives.
+- design/ — SVG/PNG diagrams and numerical result plots.
+- hardware/level1/ — proposed coefficient and channel tables; not foundry-ready netlists.
 
-## Before circuit design release
-
-- [ ] Archive the Stage 11B local-retune JSON/NPZ outputs and add exact reproduction configuration.
-- [ ] Complete seven-level 240/480 propagation and matched matrix convergence.
-- [ ] Extend driven-gate truncation and charge-cutoff checks.
-- [ ] Derive worst-case parameter maps and uncertainty budgets.
-- [ ] Resolve complex Z-link implementation.
-- [ ] Clear multitone pump allocation.
-- [ ] Add open-system, thermal, flux-line, phase-noise and crosstalk models.
-- [ ] Replace assumed parameters with layout extraction and independent EM/circuit-QED review.
-
-A passing software workflow is Gate 0 model integrity only. It is not physical feasibility, fabrication readiness, tape-out authorization or experimental gate qualification.
-
-## SG3 three-dimensional research extension
-
-An additive `SG3` research package is included alongside the existing SG2 and Stage 11B work. It provides the tetrahedral graph Hamiltonian, level 1–5 spectrum and projected controls, a level-1 20-mode/54-channel hardware export, an exploratory multi-tone screen, a static 40-mode two-cell projection, test coverage and SVG/PNG figures.
-
-See [SG3 architecture](docs/SG3_QPU_ARCHITECTURE.md), [SG3 numerical report](results/sg3/SG3_QPU_RESULTS.md), and [SG3 patent technical addendum](docs/SG3_QPU_PATENT_ADDENDUM.md). Reproduction scripts are `scripts/run_sg3_qpu.py`, `scripts/optimize_sg3_frame_screen.py` and `scripts/make_sg3_assets.py`.
-
-The SG3 implementation is an ideal graph-model extension. It does not replace or claim to be a full driven 20-transmon circuit simulation; the Stage 11B three-mode coupler result remains a link-level baseline.
+See the repository [validation plan](../../docs/VALIDATION_PLAN.md), [comparison](../../COMPARISON.md) and [evidence boundary](../../docs/DISCLOSURE_BOUNDARY.md).

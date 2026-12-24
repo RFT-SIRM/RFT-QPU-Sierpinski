@@ -30,6 +30,10 @@ jobs:
       - name: Run repository and prototype tests
         run: python -m pytest -q tests engineering/physical_prototype/tests
 
+      - name: Render comparative research figures
+        working-directory: engineering/physical_prototype
+        run: python scripts/render_research_figures.py
+
       - name: Reproduce level-1 device calculation
         working-directory: engineering/physical_prototype
         run: |
