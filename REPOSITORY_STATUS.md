@@ -3,20 +3,18 @@
 **Review date:** 24 December 2026  
 **Repository:** RFT-SIRM/RFT-QPU-Sierpinski  
 **Default branch:** main  
-**Reviewed source commit:** 89c861b253d14ff37c990ee4a5591fb26b88d55f  
+**Release source version:** `1.1.0` (identified by the published Git tag)  
 **Project author attribution:** Evgeny Zaprudnov
 
-## Publication state
+## Release and citation identifiers
 
-The actual GitHub publication state was checked against both the Releases endpoint and Git tags:
+- Source package version: **1.1.0**.
+- Project-level Zenodo DOI: [10.5281/zenodo.25312063](https://doi.org/10.5281/zenodo.25312063). This concept DOI represents all versions and resolves to the latest archived version.
+- Each archived release has its own version-specific DOI, shown in that version's Zenodo record.
+- The GitHub Release is created only after the complete `test` job succeeds. The release job reads the 1.1.0 notes directly from `CHANGELOG.md` and tags the tested commit.
+- Zenodo's GitHub integration archives each new GitHub release when this repository is enabled in the Zenodo account. The version history and exact DOI must be checked on Zenodo after processing.
 
-- latest published GitHub release: **v1.0.1**, published 17 December 2026;
-- existing Git tag: v1.0.1 at fc4fcfd2710cd5730da653fade454da71a07a28a;
-- a Git tag or GitHub Release named v1.1.0 was **not present** at this review;
-- the source package, citation and Zenodo metadata have been prepared for the next source version, 1.1.0;
-- the repository's configured Zenodo DOI is 10.5281/zenodo.25312064. Its version-specific archival relationship must be checked in Zenodo when the next GitHub tag is published.
-
-Accordingly, 1.1.0 is the current source/release candidate, not a published GitHub release. The README's latest-release badge reports the real GitHub publication state. This status should be updated only after the tag, GitHub Release and corresponding Zenodo archive have been independently verified.
+The GitHub Releases page and Zenodo version history are authoritative for publication state; a package version or source metadata alone is not evidence that an archive has been published.
 
 ## Licence and publication terms
 
@@ -62,7 +60,7 @@ The recorded before/after comparison used one warm-up and the median of three me
 
 Level 5 shows 96.49× lower Hamiltonian storage, maximum first-eight-eigenvalue absolute difference 5.31e-15, maximum low-eigenpair residual 1.19e-13 and orthogonality error 2.04e-15. Level 4 shows no speedup. These are hosted-runner software measurements, not device performance.
 
-The Arithion benchmark artifact is associated with [Actions run 51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972). The reviewed post-merge source baseline passed [run 51480567616](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616).
+The Arithion benchmark artifact is associated with [Actions run 51479040972](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972). The current regression and release gate are defined in [`.github/workflows/test.yml`](.github/workflows/test.yml); the release job depends on a successful test job.
 
 ## Stage 11B reproducibility boundary
 

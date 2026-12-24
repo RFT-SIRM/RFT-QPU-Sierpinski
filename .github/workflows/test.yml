@@ -72,3 +72,74 @@ jobs:
             ${{ runner.temp }}/arithion_qpu_integration_benchmark.json
             ${{ runner.temp }}/arithion_qpu_integration_benchmark.svg
           if-no-files-found: error
+
+  publish_release:
+    name: Publish GitHub release v1.1.0
+    needs: test
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      contains(github.event.head_commit.message, '[publish:v1.1.0]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish release from the verified changelog
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const tagName = "v1.1.0";
+
+            const existing = await github.rest.repos.getReleaseByTag({
+              owner,
+              repo,
+              tag: tagName
+            }).catch(error => {
+              if (error.status === 404) return null;
+              throw error;
+            });
+
+            if (existing) {
+              core.info(`Release ${tagName} already exists: ${existing.data.html_url}`);
+              return;
+            }
+
+            const { data: changelogFile } = await github.rest.repos.getContent({
+              owner,
+              repo,
+              path: "CHANGELOG.md",
+              ref: context.sha
+            });
+
+            if (Array.isArray(changelogFile) || changelogFile.type !== "file") {
+              throw new Error("CHANGELOG.md was not returned as a file.");
+            }
+
+            const changelog = Buffer.from(changelogFile.content, "base64").toString("utf8");
+            const start = changelog.indexOf("## [1.1.0]");
+            const next = changelog.indexOf("## [1.0.1]", start + 1);
+
+            if (start < 0) throw new Error("CHANGELOG.md has no 1.1.0 section.");
+
+            const body = changelog
+              .slice(start, next < 0 ? changelog.length : next)
+              .replace(/^## \\[1\\.1\\.0\\][^\\n]*\\n/, "")
+              .trim();
+
+            if (!body) throw new Error("The 1.1.0 release notes are empty.");
+
+            const { data: release } = await github.rest.repos.createRelease({
+              owner,
+              repo,
+              tag_name: tagName,
+              target_commitish: context.sha,
+              name: `RFT-QPU-Sierpinski ${tagName}`,
+              body,
+              draft: false,
+              prerelease: false,
+              generate_release_notes: false,
+              make_latest: "true"
+            });
+
+            core.notice(`Published ${release.html_url}`);

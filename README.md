@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/workflows/test.yml)
 [![Latest published release](https://img.shields.io/github/v/release/RFT-SIRM/RFT-QPU-Sierpinski)](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/releases/latest)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312064.svg)](https://doi.org/10.5281/zenodo.25312064)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312063.svg)](https://doi.org/10.5281/zenodo.25312063)
 [![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 
@@ -16,7 +16,7 @@ The two geometries studied here are **parallel alternatives**: SG2 is a two-dime
 
 The repository records mathematical structure, finite-graph numerical calculations, exact software audits, proposed device mappings and unresolved engineering questions. It does **not** report a fabricated or measured quantum processor.
 
-> **Publication state.** The latest published GitHub release is **v1.0.1**. The current source metadata is prepared for **1.1.0**, but a v1.1.0 Git tag and GitHub Release have not yet been published. The release badge above reports the actual published tag, not the source package metadata.
+> **Versioned citation.** The DOI badge points to the Zenodo concept DOI for this project, which resolves to the latest archived version. For a reproducible citation of one exact snapshot, use the version-specific DOI displayed on that version's Zenodo record.
 
 ## The research question
 
@@ -162,7 +162,7 @@ At level 5, matrix storage is 96.49× lower. The maximum absolute difference acr
 
 This is a machine-specific software benchmark, not a quantum-hardware benchmark. The recorded environment was Linux x86_64, Python 3.11.18, NumPy 2.4.6 and SciPy 1.17.1. See the [benchmark artifact](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51479040972/artifacts/17723343066) and the [Arithion integration audit](engineering/physical_prototype/docs/ARITHION_INTEGRATION_AUDIT.md).
 
-The post-merge software baseline also passed [GitHub Actions run 51480567616](https://github.com/RFT-SIRM/RFT-QPU-Sierpinski/actions/runs/51480567616). That run validates the code on commit 89c861b253d14ff37c990ee4a5591fb26b88d55f; the documentation refresh in this branch is subject to its own CI run.
+The [GitHub Actions workflow](.github/workflows/test.yml) runs the repository and prototype regression suite, figure renderer, device calculation, two-cell projection, graph-wide Floquet audit and Arithion solver benchmark on pushes and pull requests to `main`. Release publication is gated on that test job passing.
 
 ## Two-cell interaction: a static projection
 
@@ -231,9 +231,7 @@ The Actions workflow runs the renderer as a regression step in addition to the t
 
 ## Citation, licence and release status
 
-The repository metadata points to the Zenodo project record DOI 10.5281/zenodo.25312064. Use the DOI displayed by Zenodo for the exact archived version you cite; the DOI badge alone should not be interpreted as proof that the next Git tag has already been archived.
-
-The current source metadata is prepared for version 1.1.0; the latest published GitHub release remains v1.0.1 until the next tag and release are created. The Zenodo record and release archive should be checked together before publication.
+The repository metadata and DOI badge use the Zenodo concept DOI `10.5281/zenodo.25312063`, which represents the project across versions and resolves to the latest archived version. For a version-pinned citation, use the version-specific DOI minted for the corresponding Zenodo archive. The Git tag and GitHub Release identify the source snapshot associated with that archive.
 
 Project author attribution: **Evgeny Zaprudnov · RFT-SIRM**. The source is offered under BUSL-1.1 with the supplemental patent grant described in [PATENTS.md](PATENTS.md). Production use requires the separate written commercial agreement described by the licence.
 

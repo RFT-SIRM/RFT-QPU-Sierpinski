@@ -2,7 +2,7 @@
 
 Version headings identify source snapshots. A prepared version is not a published GitHub release until its tag and release record exist. Engineering and hardware evidence boundaries are explicit.
 
-## [1.1.0] — prepared 2026-12-24; GitHub tag/release pending
+## [1.1.0] — 2026-12-24
 
 ### Added
 - Pinned Arithion v0.2.1 as an optional engineering audit dependency.
@@ -19,7 +19,7 @@ Version headings identify source snapshots. A prepared version is not a publishe
 - Rework the README as a research narrative: question, model, geometry trade-offs, computational checks, circuit blockers and next validation gates.
 - Align architecture, comparison, validation, evidence-boundary, engineering-package, result-summary, risk-register and partner-brief documents.
 - Correct the two-cell controlled-phase presentation: canonical ZZ phase-pi/4 estimates are 1.595 microseconds (SG2) and 4.230 microseconds (SG3) at the stated assumed chi/(2pi) = 10 MHz scale. Historical helper values are four times larger and remain legacy comparisons.
-- Align publication status with the actual GitHub state: source metadata is prepared for 1.1.0, while the latest published tag remains v1.0.1 until the next release is created.
+- Align source, citation and Zenodo deposit metadata on version 1.1.0; use the Zenodo concept DOI for project-level citation and the minted version DOI for exact archived snapshots.
 
 ### Verification
 - Source-baseline GitHub Actions run 51480567616 passed, including repository/prototype tests, device calculation, two-cell projection, graph-wide Floquet audit, exact Arithion checks and benchmark artifact creation.
