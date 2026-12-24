@@ -67,7 +67,7 @@ At level 1, SG2 has three triangular cells, six graph sites, nine edges and thre
 | 4 | 123 | 243 | 81 | 246 |
 | 5 | 366 | 729 | 243 | 732 |
 
-![SG2 level-1 transmon topology](level1-transmon-topology.svg)
+![SG2 level-1 transmon topology](assets/level1-transmon-topology.svg)
 
 The selected Z edge is resonant under the current degree-only frequency assignment and requires a complex diagonal hopping phase. A single real static resonant coupler does not realize that link. The first-order nine-tone screen reports 73 primary and 653 conditional warnings; simultaneous operation is not cleared.
 
