@@ -23,9 +23,9 @@ For a finite graph G = (V,E), every site carries a two-component internal degree
 
 A representative effective Hamiltonian is:
 
-H = D ⊗ I₂ − Σ(a,b) [ |a⟩⟨b| ⊗ Uₐᵦ + |b⟩⟨a| ⊗ Uₐᵦ† ].
+H = D ⊗ I₂ − Σ_{(a,b)∈E} [ |a⟩⟨b| ⊗ Uₐᵦ + |b⟩⟨a| ⊗ Uₐᵦ† ].
 
-A nominal edge transport is Uₐᵦ = exp(−i θ σ_axis / 2), with θ = π/2 and axis selected from X, Y or Z for designated face edges. The edge orientation, face ordering and axis assignment are part of the implementation convention and must be fixed in any claim or comparison.
+For a designated face edge, the transport is \(U_{ab}=\exp\!\left[-i\frac{\theta}{2}\,\boldsymbol n_{ab}\cdot\boldsymbol\sigma\right]\), with \(\theta=\frac{\pi}{2}\) and \(\boldsymbol n_{ab}\in\{\hat{\boldsymbol x},\hat{\boldsymbol y},\hat{\boldsymbol z}\}\). Edges without a selected nontrivial transport carry \(U_{ab}=I_2\). The edge orientation, face ordering and axis assignment are part of the implementation convention and must be fixed in any claim or comparison.
 
 ### 2.2 Level-1 embodiment
 
