@@ -3,7 +3,7 @@ message: "Please cite the RFT-QPU-Sierpinski project record using the DOI below.
 title: "RFT-QPU-Sierpinski: Gauge-Covariant Sierpinski SU(2) Quantum-Processing Models"
 type: software
 version: "1.1.0"
-doi: "10.5281/zenodo.25312064"
+doi: "10.5281/zenodo.25312063"
 license: "BUSL-1.1"
 url: "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"
 repository-code: "https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"
