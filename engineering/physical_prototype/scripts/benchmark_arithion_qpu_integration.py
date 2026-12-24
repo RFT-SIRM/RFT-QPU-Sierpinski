@@ -173,7 +173,7 @@ def _write_svg(path: Path, results: list[dict]) -> None:
             label_x = min(x0 + max(base, after) * scale + 8, 875)
             parts.append(f'<text x="{label_x:.2f}" y="{top + 12}" font-size="11" font-family="Arial" fill="#333">{base:.4g}</text>')
             parts.append(f'<text x="{label_x:.2f}" y="{top + 30}" font-size="11" font-family="Arial" fill="#333">{after:.4g}</text>')
-        parts.append(f'<text x="900" y="{y + 65}" font-size="12" font-family="Arial" fill="#333">speedup {row["observed_speedup"]:.2f}x</text>')
+        parts.append(f'<text x="900" y="{y + 14}" font-size="12" font-family="Arial" fill="#333">speedup {row["observed_speedup"]:.2f}x</text>')
         parts.append(f'<line x1="28" y1="{y + 122}" x2="970" y2="{y + 122}" stroke="#dddddd"/>')
     parts.append('</svg>')
     path.write_text("\n".join(parts) + "\n", encoding="utf-8")
